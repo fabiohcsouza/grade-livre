@@ -3,6 +3,13 @@
 One entry per work session, newest first. Decisions are in [decisions.md](decisions.md), what is left in
 [TODO.md](../TODO.md).
 
+## 2026-12-26
+
+- Did: CS50 AP entered the catalog. Why: it was the only current CS50 course missing, against the CS50 site and the
+  edX search. The 2025 course for Harvard Law students stayed out: it was an in-person class with deadlines.
+- Did: Astro 7.5.2, from Dependabot.
+- Checked: `task web` and `task check` pass.
+
 ## 2026-12-23
 
 - Did: `ci.yml` became `lint`, `test` and `image`; the image is published from the tag of a release, no longer on every
