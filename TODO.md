@@ -67,7 +67,7 @@ Not a legal opinion.
   WCAG 2.1 AA (contrast, keyboard, screen reader)
 - [ ] Trademarks: names and logos of universities and companies only as references, without suggesting a partnership
 - [x] HttpOnly, Secure, SameSite session cookie; the cookie banner is only needed for non-essential cookies
-- [x] On GitHub: secret scanning with push protection, Dependabot alerts and security updates, and private
+- [x] On GitHub: secret scanning with push protection, Dependabot alerts (without automatic pull requests), and private
   vulnerability reporting, which `SECURITY.md` points to
 - [x] Protection for `main` on GitHub: only by pull request, with `lint` and `test` passing
 - [ ] Drop the `css-what` and `css-select` overrides in `web/package.json` once `svgo` asks for `css-what` 8.x and
