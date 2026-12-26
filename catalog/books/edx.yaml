@@ -1,0 +1,16 @@
+id: edx
+name: edX
+type: plataforma de cursos
+institution: edX
+area: Multidisciplinar
+language: inglês
+free_certificate: false
+cost: gratuito com parte paga
+url: https://www.edx.org/
+verified: true
+note: Cursos de Harvard, MIT e outras universidades. Quase todos podem ser vistos de graça, em geral por 7 dias; atividades com
+  nota e certificado são pagos.
+curation_note: 'Acesso gratuito conferido em 2026-12-26 em https://www.edx.org/resources/how-to-audit-an-edx-class: 7 dias, com
+  exceções que o edX não lista. Não há filtro de cursos gratuitos, por isso os cursos não entraram um a um; os do CS50 estão no
+  catálogo pelo site de Harvard.'
+added: '2026-12-26'

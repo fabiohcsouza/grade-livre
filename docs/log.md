@@ -7,6 +7,8 @@ One entry per work session, newest first. Decisions are in [decisions.md](decisi
 
 - Did: CS50 AP entered the catalog. Why: it was the only current CS50 course missing, against the CS50 site and the
   edX search. The 2025 course for Harvard Law students stayed out: it was an in-person class with deadlines.
+- Did: edX entered the catalog as a platform, not course by course. Why: its free access usually ends after 7 days and
+  it has no filter for free courses.
 - Did: Astro 7.5.2, from Dependabot.
 - Did: `TODO.md` opens with the order of the work, and lost two outdated counts. Why: it listed what was left, not what
   comes first.
