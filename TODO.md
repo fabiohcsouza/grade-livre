@@ -72,7 +72,7 @@ Not a legal opinion.
 - [x] Protection for `main` on GitHub: only by pull request, with `lint` and `test` passing
 - [ ] Drop the `css-what` and `css-select` overrides in `web/package.json` once `svgo` asks for `css-what` 8.x and
   `css-select` 7.x (`svgo` 4.1.0 still asks for 7.x and 6.x, with open advisories in `css-what` and `domutils`)
-- [x] Pin the Actions by SHA (Dependabot keeps them current)
+- [x] Pin the Actions by SHA
 
 ## Pending steps in the trails
 

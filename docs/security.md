@@ -33,8 +33,8 @@ What is implemented today.
   `ENVIRONMENT=development`, which only `task dev` and `docker/compose.dev.yml` set. No `server` header.
 - **Container:** non-root user (10001), read-only file system, no capabilities, `no-new-privileges`, port only on
   `127.0.0.1`.
-- **Dependencies:** `pip-audit`, `bandit` and `npm audit` (web/) in CI; Dependabot for pip, npm (web/), Actions and
-  Docker.
+- **Dependencies:** `pip-audit`, `bandit` and `npm audit` (web/) in CI. Versions are updated by hand; Dependabot
+  watches for known vulnerabilities.
 - **Third-party content:** catalog names, notes and links are escaped before they become HTML; external links only
   `http(s)`, with `rel="noopener noreferrer"`.
 - **Nothing downloaded:** the project only indexes. Videos play in the official player; books and courses open at
