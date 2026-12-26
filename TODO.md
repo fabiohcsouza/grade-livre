@@ -3,6 +3,16 @@
 What was left for later. The RFxx codes number the requirements the project started from; decisions are in
 [docs/decisions.md](docs/decisions.md).
 
+## Order
+
+1. Lesson lists on the site: the `YOUTUBE_API_KEY` secret, then the first run of `refresh.yml`; and the broken links
+   the weekly check reports.
+2. Pages for search engines: institution, professor and area pages (RF09), structured data per page (RF24).
+3. Sign-in on the public site, after a tested backup of the accounts and a minimum age in the terms.
+4. The AI assistant on the public site, with a spending limit.
+
+Ratings, public trails, goals and profiles (V1) need sign-in, so they come after step 3.
+
 ## Next version: indexable pages (Astro + FastAPI)
 
 - [x] First step (`web/`, Astro): one static page per resource (RF04), trail and subject, `/trails/` and
@@ -66,7 +76,7 @@ Not a legal opinion.
 
 ## Pending steps in the trails
 
-Steps the trail needs and for which there is no resource in the catalog yet (30). On the site they show as a dashed
+Steps the trail needs and for which there is no resource in the catalog yet. On the site they show as a dashed
 amber box, with the "Indicar material" (Suggest a resource) button. Found a good resource: create the YAML in `catalog/` and replace
 `pending:` with `resource:` in the trail.
 
@@ -96,7 +106,7 @@ The current list: `uv run task validate` (prints every pending step with its tra
 - [ ] Confirm the Grace Hopper lecture page at nsa.gov (403 from a cloud session) and the YouTube copy NSA posted
 - [ ] More talks: official uploads of classic conference talks (Strange Loop, PyCon, Python Brasil, BSides)
 - [ ] Find the current address of the book "Kali Linux Revealed"
-- [ ] Review the 258 cards (they are drafts) and create decks for the trails that have none
+- [ ] Review the cards (they are drafts) and create decks for the trails that have none
 - [ ] Weekly CI job: resync playlists and flag removed or private videos (RF21)
 - [ ] Rerun `uv run --env-file .env task videos` at least every 30 days (API terms)
 - [ ] Curate `skip` for the trail playlists: intros, trailers, duplicates and off-topic videos
