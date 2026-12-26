@@ -633,7 +633,7 @@ svg.ti { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; col
         </div>
       </details>
       <a href="#suggest" data-nav="suggest" class="cta">Indicar</a>
-      <a href="#account" data-nav="account" id="acct">Entrar</a>
+      <a href="#account" data-nav="account" id="acct" hidden>Entrar</a>
       <button type="button" class="btn small aibtn" data-act="ai-open" hidden aria-controls="aipanel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Perguntar</button>
     </nav>
   </div>
@@ -735,7 +735,7 @@ const KEY = "grade-livre-v2", PREVIEW = !!window.claude;
    (the preview, and a server with an OpenRouter key). On the served site, /api/me sets both. */
 let LOCAL = PREVIEW, AI_ON = PREVIEW;
 /* The donation channels the server's .env sets: { pix, patreon, picpay }, each optional */
-let DONATE = {}, CONTACT = "";
+let DONATE = {}, CONTACT = "", CLOUDFLARE = false;
 const DONATE_NAMES = { pix: "Pix", patreon: "Patreon", picpay: "PicPay" };
 const donateOn = () => Object.keys(DONATE_NAMES).filter(k => DONATE[k]);
 const orList = xs => xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ou ${xs[xs.length - 1]}` : xs.join("");
@@ -803,6 +803,7 @@ const account = PREVIEW ? Promise.resolve() : fetch("/api/me").then(r => {
   AI_ON = !!j.ai;
   DONATE = j.donate && typeof j.donate === "object" ? j.donate : {};
   CONTACT = typeof j.contact === "string" ? j.contact : "";
+  CLOUDFLARE = !!j.cloudflare;
   ACC.providers = j.providers || [];
   if (!ACC.providers.length && !j.user) { keepLocal(); return; }
   if (!j.user) return;
@@ -2642,14 +2643,14 @@ function viewDonate() {
   </section>`;
 }
 /* Legal pages: they describe what the site does today; change them before what they describe changes */
-const LEGAL_DATE = "12/12/2026", REPO = "https://github.com/oornnery/grade-livre";
+const PRIVACY_DATE = "26/12/2026", TERMS_DATE = "12/12/2026", REPO = "https://github.com/oornnery/grade-livre";
 const ext = (href, text) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 function viewPrivacy() {
   return `
   <section class="prose">
     <h1>Privacidade</h1>
     <p class="lead">O que o Grade Livre guarda, onde fica e quem mais recebe dados quando você usa o site.</p>
-    <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
+    <p class="small muted">Atualizado em ${PRIVACY_DATE}.</p>
     ${LOCAL ? `<h2>No seu navegador</h2>
     <p>O que você marca (trilhas salvas, status das disciplinas, aulas vistas, anotações, cards, revisões e dias de estudo${PREVIEW ? "" : ", além das curtidas"}) fica guardado só neste navegador, no armazenamento local do site${PREVIEW ? "" : AI_ON ? ". Ao nosso servidor só vai o que você manda à IA" : ", e não vai para o nosso servidor"}.</p>
     <p>Em <a href="#account">Seus dados</a> você baixa uma cópia ou apaga o progresso. Limpar os dados do site no navegador também apaga tudo.</p>
@@ -2669,6 +2670,7 @@ function viewPrivacy() {
     <p>Para limitar o número de perguntas, o servidor guarda na memória o endereço IP, ou o número da conta de quem entrou, e a hora de cada pergunta por até um dia. Não escreva dados pessoais nas perguntas nem nas anotações.</p>` : ""}
     <h2>Serviços de terceiros</h2>
     <ul>
+      ${CLOUDFLARE ? "<li>Cloudflare: o site passa pela rede dela, que recebe o seu endereço IP e o que o navegador envia ao site, antes do nosso servidor.</li>" : ""}
       <li>Google Fonts (fonts.googleapis.com e fonts.gstatic.com) entrega as fontes de todas as páginas e recebe o seu endereço IP.</li>
       <li>cdnjs entrega a biblioteca d3, só na página do Mapa.</li>
       <li>YouTube: quando uma aula toca, o site carrega o player em modo de privacidade aprimorada (youtube-nocookie.com) e o script do player (youtube.com). Títulos e durações das aulas vêm da API do YouTube. Valem os ${ext("https://www.youtube.com/t/terms", "Termos de Serviço do YouTube")} e a ${ext("https://policies.google.com/privacy", "Política de Privacidade do Google")}.</li>
@@ -2692,7 +2694,7 @@ function viewTerms() {
   <section class="prose">
     <h1>Termos de uso</h1>
     <p class="lead">As regras para usar o Grade Livre.</p>
-    <p class="small muted">Atualizado em ${LEGAL_DATE}.</p>
+    <p class="small muted">Atualizado em ${TERMS_DATE}.</p>
     <h2>O serviço</h2>
     <p>O Grade Livre é gratuito. ${LOCAL ? "O progresso fica salvo no seu navegador." : "Ver o catálogo não pede conta; salvar o progresso pede entrar com Google ou GitHub."} Ele organiza links para cursos que universidades e professores publicaram no YouTube e para livros, repositórios e plataformas de outras pessoas e instituições.</p>
     ${LOCAL ? "" : `<h2>Conta</h2>

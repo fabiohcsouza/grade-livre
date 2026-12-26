@@ -8,7 +8,17 @@ One entry per work session, newest first. Decisions are in [decisions.md](decisi
 - Did: CS50 AP entered the catalog. Why: it was the only current CS50 course missing, against the CS50 site and the
   edX search. The 2025 course for Harvard Law students stayed out: it was an in-person class with deadlines.
 - Did: Astro 7.5.2, from Dependabot.
-- Checked: `task web` and `task check` pass.
+- Did: `TODO.md` opens with the order of the work, and lost two outdated counts. Why: it listed what was left, not what
+  comes first.
+- Did: the privacy page names Cloudflare when the visit comes through it. Why: it receives the visitor's IP address, and
+  the page did not say so.
+- Did: "Entrar" stays hidden until the server says sign-in is on. Why: it flashed on every visit to a site without it.
+- Did: Dependabot no longer opens version updates (`dependabot.yml` removed). Why: the maintainer does not want its
+  branches; versions are updated by hand.
+- Checked: `task web` and `task check` pass. Of the 14 links that failed on 2026-12-21 with something other than a 403,
+  9 open again.
+- Left: 5 links still fail and have no official replacement (servers down or with a bad certificate): freetechbooks,
+  livroaberto.ibict.br, ccsl.ime.usp.br, campusvirtual.fiocruz.br and 15445.courses.cs.cmu.edu.
 
 ## 2026-12-23
 

@@ -317,8 +317,10 @@ async def callback(request: Request):
 async def me(request: Request) -> JSONResponse:
     """Who is signed in and their saved state; without a session, which providers the site offers."""
     user = user_of(request)
+    # Cloudflare adds cf-ray to what it forwards: the privacy page names it only when it is really in the way
+    site = {**offers(), "cloudflare": "cf-ray" in request.headers}
     if not user:
-        return JSONResponse({"user": None, **offers()}, headers={"Cache-Control": "no-store"})
+        return JSONResponse({"user": None, **site}, headers={"Cache-Control": "no-store"})
     with closing(connect()) as con:
         row = con.execute("select data, version from states where user_id = ?", (user["id"],)).fetchone()
         linked = [r[0] for r in con.execute("select provider from identities where user_id = ?", (user["id"],))]
@@ -328,7 +330,7 @@ async def me(request: Request) -> JSONResponse:
         )
     body = {
         "user": {"name": user["name"], "email": user["email"], "linked": sorted(linked)},
-        **offers(),
+        **site,
         "state": json.loads(row[0]) if row else None,
         "version": row[1] if row else 0,
     }

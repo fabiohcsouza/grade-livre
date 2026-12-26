@@ -35,8 +35,8 @@ O que está implementado hoje.
   `ENVIRONMENT` não é `development`, que só o `task dev` e o `docker/compose.dev.yml` definem. Sem cabeçalho `server`.
 - **Contêiner:** usuário não root (10001), sistema de arquivos só de leitura, sem capabilities, `no-new-privileges`,
   porta só em `127.0.0.1`.
-- **Dependências:** `pip-audit`, `bandit` e `npm audit` (web/) na CI; Dependabot para pip, npm (web/), Actions e
-  Docker.
+- **Dependências:** `pip-audit`, `bandit` e `npm audit` (web/) na CI. As versões são atualizadas à mão; o
+  Dependabot vigia falhas de segurança conhecidas.
 - **Conteúdo de terceiros:** nomes, notas e links do catálogo são escapados antes de virar HTML; links externos só
   `http(s)`, com `rel="noopener noreferrer"`.
 - **Nada baixado:** o projeto só indexa. Os vídeos tocam no player oficial; livros e cursos abrem na fonte.

@@ -2,6 +2,12 @@
 
 [English](../decisions.md) · Português
 
+## 26/12/2026
+
+- **Cloudflare na página de privacidade:** o `/api/me` diz se a visita passou pela Cloudflare (pelo cabeçalho `cf-ray`,
+  que ela acrescenta), e "Privacidade" só a cita nesse caso. Uma cópia do site hospedada sem ela não afirma o contrário,
+  e não há nada para configurar. A página de privacidade e os termos passam a ter datas separadas.
+
 ## 23/12/2026
 
 - **CI:** um workflow por tarefa, e o arquivo, o workflow e a verificação no pull request têm o mesmo nome: `lint`,
