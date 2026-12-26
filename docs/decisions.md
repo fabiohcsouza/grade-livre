@@ -2,6 +2,12 @@
 
 English · [Português](pt-BR/decisions.md)
 
+## 2026-12-26
+
+- **Cloudflare on the privacy page:** `/api/me` says whether the visit came through Cloudflare (the `cf-ray` header it
+  adds), and "Privacidade" names it only then. A copy of the site hosted without it does not claim otherwise, and there
+  is nothing to set. The privacy page and the terms now carry separate dates.
+
 ## 2026-12-23
 
 - **CI:** one workflow per job, and the file, the workflow and the check on the pull request share one name: `lint`,

@@ -10,7 +10,12 @@ One entry per work session, newest first. Decisions are in [decisions.md](decisi
 - Did: Astro 7.5.2, from Dependabot.
 - Did: `TODO.md` opens with the order of the work, and lost two outdated counts. Why: it listed what was left, not what
   comes first.
-- Checked: `task web` and `task check` pass.
+- Did: the privacy page names Cloudflare when the visit comes through it. Why: it receives the visitor's IP address, and
+  the page did not say so.
+- Checked: `task web` and `task check` pass. Of the 14 links that failed on 2026-12-21 with something other than a 403,
+  9 open again.
+- Left: 5 links still fail and have no official replacement (servers down or with a bad certificate): freetechbooks,
+  livroaberto.ibict.br, ccsl.ime.usp.br, campusvirtual.fiocruz.br and 15445.courses.cs.cmu.edu.
 
 ## 2026-12-23
 

@@ -150,7 +150,14 @@ def test_unverified_email_or_a_foreign_state_does_not_sign_in(client, monkeypatc
 def test_providers_off_without_keys_and_dev_only_in_development(client, monkeypatch):
     monkeypatch.delenv("GITHUB_CLIENT_SECRET")
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    assert client.get("/api/me").json() == {"user": None, "providers": ["google"], "ai": False, "donate": {}, "contact": ""}
+    assert client.get("/api/me").json() == {
+        "user": None,
+        "providers": ["google"],
+        "ai": False,
+        "donate": {},
+        "contact": "",
+        "cloudflare": False,
+    }
     assert client.get("/auth/github", follow_redirects=False).status_code == 404
     assert client.get("/auth/dev", follow_redirects=False).status_code == 404
     monkeypatch.setenv("ENVIRONMENT", "development")
@@ -162,9 +169,14 @@ def test_a_server_without_keys_offers_no_sign_in_and_no_ai(client, monkeypatch):
     # the page then keeps progress in the browser and hides the assistant
     for name in ("GOOGLE_CLIENT_ID", "GITHUB_CLIENT_ID", "OPENROUTER_API_KEY", "DONATE_PIX", "DONATE_PATREON", "DONATE_PICPAY"):
         monkeypatch.delenv(name, raising=False)
-    assert client.get("/api/me").json() == {"user": None, "providers": [], "ai": False, "donate": {}, "contact": ""}
+    assert client.get("/api/me").json() == {"user": None, "providers": [], "ai": False, "donate": {}, "contact": "", "cloudflare": False}
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
     assert client.get("/api/me").json()["ai"] is True
+
+
+def test_the_page_learns_when_the_visit_comes_through_cloudflare(client):
+    assert client.get("/api/me").json()["cloudflare"] is False
+    assert client.get("/api/me", headers={"cf-ray": "a703453258c0c58a-GRU"}).json()["cloudflare"] is True
 
 
 def test_donation_channels_come_from_env_and_links_only_over_https(client, monkeypatch):
