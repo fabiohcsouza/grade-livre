@@ -12,6 +12,9 @@ One entry per work session, newest first. Decisions are in [decisions.md](decisi
   comes first.
 - Did: the privacy page names Cloudflare when the visit comes through it. Why: it receives the visitor's IP address, and
   the page did not say so.
+- Did: "Entrar" stays hidden until the server says sign-in is on. Why: it flashed on every visit to a site without it.
+- Did: Dependabot no longer opens version updates (`dependabot.yml` removed). Why: the maintainer does not want its
+  branches; versions are updated by hand.
 - Checked: `task web` and `task check` pass. Of the 14 links that failed on 2026-12-21 with something other than a 403,
   9 open again.
 - Left: 5 links still fail and have no official replacement (servers down or with a bad certificate): freetechbooks,
