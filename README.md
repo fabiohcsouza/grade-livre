@@ -2,6 +2,8 @@
 
 English · [Português](README.pt-BR.md)
 
+Site: <https://gradelivre.dev/>
+
 A curated catalog of free YouTube courses from universities and teachers, in study trails.
 
 Full courses that USP, Unicamp, Univesp, UFMG, MIT, Stanford and others published on YouTube, sorted by subject and
