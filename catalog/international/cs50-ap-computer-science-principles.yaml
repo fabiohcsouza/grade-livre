@@ -1,0 +1,19 @@
+id: cs50-ap-computer-science-principles
+name: CS50 AP – Computer Science Principles
+type: curso
+institution: Harvard (CS50)
+professors:
+- David J. Malan
+area: Computação
+topic: Programação
+level: básico
+language: inglês
+translation: não confirmada
+url: https://cs50.harvard.edu/ap/
+verified: true
+note: 'Versão do CS50 para o ensino médio, que junta aulas do CS50x e do CS50T: Scratch, C, algoritmos, memória, Python, SQL,
+  web, hardware, internet e segurança. Edição de 2026–2027.'
+curation_note: Segue o currículo AP Computer Science Principles do College Board; o crédito AP depende da escola e do exame. O
+  site indica o CS50x a quem não está no ensino médio. A versão do edX (CS50's AP Computer Science Principles) está arquivada.
+  Conferido em 2026-12-26.
+added: '2026-12-26'
