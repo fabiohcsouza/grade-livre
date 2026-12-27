@@ -5,8 +5,7 @@ What was left for later. The RFxx codes number the requirements the project star
 
 ## Order
 
-1. Lesson lists on the site: the `YOUTUBE_API_KEY` secret, then the first run of `refresh.yml`; and the broken links
-   the weekly check reports.
+1. The broken links the weekly check reports.
 2. Pages for search engines: institution, professor and area pages (RF09), structured data per page (RF24).
 3. Sign-in on the public site, after a tested backup of the accounts and a minimum age in the terms.
 4. The AI assistant on the public site, with a spending limit.

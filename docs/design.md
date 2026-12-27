@@ -14,6 +14,10 @@ The reference is the curriculum grid (grade curricular), drawn with the shadcn/u
 - Cards for things that open (trails, featured items, catalog sections); long result lists are rows.
 - The home page: search with filters, the catalog in six rows, featured carousel, trails, subjects.
 
+![A trail's page, with the grid: one column per module, dashed boxes for elective steps](screenshots/trail-dark.png)
+
+![The map: the subjects of each area in study order](screenshots/map-dark.png)
+
 ## Color
 
 | Token         | Light     | Dark      | Use                                      |

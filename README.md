@@ -2,21 +2,27 @@
 
 English · [Português](README.pt-BR.md)
 
+[![lint](https://github.com/fabiohcsouza/grade-livre/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/fabiohcsouza/grade-livre/actions/workflows/lint.yml)
+[![test](https://github.com/fabiohcsouza/grade-livre/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/fabiohcsouza/grade-livre/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/fabiohcsouza/grade-livre)](https://github.com/fabiohcsouza/grade-livre/releases)
+[![image](https://img.shields.io/badge/image-ghcr.io-2496ed)](https://github.com/fabiohcsouza/grade-livre/pkgs/container/grade-livre)
+[![license](https://img.shields.io/github/license/fabiohcsouza/grade-livre)](LICENSE)
+
 Site: <https://gradelivre.dev/>
 
 A curated catalog of free YouTube courses from universities and teachers, in study trails.
 
 Full courses that USP, Unicamp, Univesp, UFMG, MIT, Stanford and others published on YouTube, sorted by subject and
-into trails, with spaced-repetition cards; open books, repositories and platforms come as complements. The site only indexes: each item leads to the original page and nothing is downloaded. The
-whole catalog is text in this repository, and anyone can suggest a resource or a change through an issue.
+into trails, with spaced-repetition cards. Open books, repositories and platforms come as complements. The site only
+indexes: each item leads to the original page and nothing is downloaded. The whole catalog is text in this repository,
+and anyone can suggest a resource or a change through an issue.
 
-|                     |                                                                                                              |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Resources           | 1,000+: subjects, courses, repositories, practice platforms, books and profiles that give tips               |
-| Subjects            | 92, each with several sources                                                                                |
-| Trails              | 40+, from "Programação do zero" (programming from scratch) to Ruby, some with steps still without a resource |
-| Review cards        | 107, in 12 decks, exportable to Anki                                                                         |
-| Playlists to review | found on the channels through the YouTube API, waiting for curation                                          |
+|              |                                                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Resources    | 2,828: subjects, courses, repositories, practice platforms, books and profiles that give tips                         |
+| Subjects     | 137                                                                                                                   |
+| Trails       | 46, such as [Programação do zero](https://gradelivre.dev/trails/programming-from-scratch/) (programming from scratch) |
+| Review cards | 442, in 17 decks, exportable to Anki                                                                                  |
 
 `uv run task validate` prints the current counts.
 
@@ -24,7 +30,7 @@ whole catalog is text in this repository, and anyone can suggest a resource or a
 
 <p>
   <img src="docs/screenshots/trail-dark.png" alt="A trail, with the module grid" width="49%">
-  <img src="docs/screenshots/resource-light.png" alt="A subject page" width="49%">
+  <img src="docs/screenshots/resource-light.png" alt="A resource page" width="49%">
 </p>
 <p>
   <img src="docs/screenshots/map-dark.png" alt="The subject map" width="49%">
@@ -48,9 +54,15 @@ Or with Docker only: `docker compose -f docker/compose.dev.yml up --build`.
 
 The catalog is YAML validated by JSON Schema. A script generates the site data, and a minimal FastAPI app serves the
 page with a strict CSP. Progress stays in the browser, or in an account when sign-in is on (Google or GitHub, SQLite).
-CI publishes the production image to GHCR. Astro already generates one static, indexable page per subject, trail and
-resource next to the single page (`uv run task web`); the next version moves the rest of the interface to Astro and
-puts login and progress in a FastAPI API.
+Astro generates one static, indexable page per subject, trail and resource next to the single page (`uv run task web`);
+the next version moves the rest of the interface to it. The tag of a release publishes the production image to GHCR.
+
+```text
+YAML (catalog/, trails/, decks/) ──► validation ──► data.json ─┬─► single page (search, map, trails, review)
+                                                               └─► Astro: one page per trail, subject and resource
+                                                                        │
+                                                 visitor ──► FastAPI ◄──┘
+```
 
 ## Docs
 
@@ -66,7 +78,7 @@ puts login and progress in a FastAPI API.
 
 ## Contribute
 
-Suggest a resource, adjust a trail or propose cards through the issue forms. To change the catalog directly, see
+Suggest a resource, adjust a trail or propose cards through the [issue forms](https://github.com/fabiohcsouza/grade-livre/issues/new/choose). To change the catalog directly, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

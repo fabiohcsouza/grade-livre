@@ -3,6 +3,16 @@
 One entry per work session, newest first. Decisions are in [decisions.md](decisions.md), what is left in
 [TODO.md](../TODO.md).
 
+## 2026-12-27
+
+- Did: badges, current counts and a diagram in the README; new screenshots, since the map had changed; a real catalog
+  file and the output of `task validate` in the catalog doc. Why: the README still had the counts of the first weeks.
+- Did: "Sobre" links the repository, the docs, the issue forms and the maintainer's other projects, and lost two lines
+  written before the site was public.
+- Did: the cost of `task videos` in the development doc is the one measured on 2026-12-26.
+- Checked: `task check` passes, 107 tests; the new links open; "Sobre" looked at in Firefox at 1280 px, light.
+- Left: the broken links the weekly check reports.
+
 ## 2026-12-26
 
 - Did: CS50 AP entered the catalog. Why: it was the only current CS50 course missing, against the CS50 site and the

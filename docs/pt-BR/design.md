@@ -14,6 +14,10 @@ A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutro
 - Cards para coisas que abrem (trilhas, destaques, seções do catálogo); listas longas de resultados são linhas.
 - A página inicial: busca com filtros, o catálogo em seis linhas, carrossel de destaques, trilhas, disciplinas.
 
+![A página de uma trilha, com a grade: uma coluna por módulo, caixas tracejadas para etapas eletivas](../screenshots/trail-dark.png)
+
+![O mapa: as disciplinas de cada área na ordem de estudo](../screenshots/map-dark.png)
+
 ## Cor
 
 | Token         | Claro     | Escuro    | Uso                                        |

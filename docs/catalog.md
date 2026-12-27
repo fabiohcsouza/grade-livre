@@ -51,6 +51,38 @@ The accepted fields are in `schema/resource.schema.json`. Keys are in English; t
 | `via`                          | ids of the profiles that suggested the resource; the profile lists its own tips                                                                                                                   |
 | `skip`                         | YouTube video ids of the playlist that the lesson list hides: intros, trailers, duplicates, off-topic videos                                                                                      |
 
+A real file, `catalog/independent-courses/curso-em-video-python-mundo-1.yaml`, and
+[its page on the site](https://gradelivre.dev/resources/curso-em-video-python-mundo-1/):
+
+```yaml
+id: curso-em-video-python-mundo-1
+name: 'Curso de Python 3 – Mundo 1: Fundamentos'
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Python
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6
+youtube_playlist: PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6
+verified: true
+note: Primeiro dos três mundos do curso de Python, em 48 aulas. Exercícios na playlist Exercícios de Python 3.
+featured: true
+skip:
+- U_A2kwUfmlw
+```
+
+After adding or changing a file, check the catalog. A wrong field, a repeated id or a repeated link fails here:
+
+```console
+$ uv run task validate
+OK: 2828 resources, 46 trails, 17 decks, 442 cards
+2 pending steps, with no resource in the catalog yet:
+  Cibersegurança (UBL): Python para pentesters
+  DevOps (UBL): CI/CD
+```
+
 ## Social media profiles
 
 Profiles that give study tips (Instagram, YouTube, TikTok) go into `social/`, with `type: perfil no Instagram` and the

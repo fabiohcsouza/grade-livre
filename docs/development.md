@@ -66,8 +66,8 @@ uv run --env-file .env python scripts/map_videos.py --refresh curso-em-video-pyt
 ```
 
 Each call costs 1 unit: `playlistItems` lists 50 videos per call and `videos.list` gives 50 durations per call, so
-about 1 unit per 50 videos for the list plus 1 per 50 for the durations. The ~18,300 videos in 509 of the 511
-playlists cost about 900 to 1,000 units; the ~10,400 of the trails, about 550. Entries fetched in the last 7 days are
+about 1 unit per 50 videos for the list plus 1 per 50 for the durations. On 2026-12-26 the whole catalog, 2,111
+playlists, cost 5,036 units, half of a day's quota. Entries fetched in the last 7 days are
 kept unless `--refresh`, and entries older than 30 days are dropped. When the quota runs out the script saves what it has and
 exits 0; the next run continues from there. It prints the units it spent.
 
