@@ -7,7 +7,7 @@ name: grade-livre
 
 services:
   site:
-    image: ghcr.io/oornnery/grade-livre:${TAG:-latest}
+    image: ghcr.io/fabiohcsouza/grade-livre:${TAG:-latest}
     env_file: [{ path: ../.env, required: false }]
     # the YouTube key is only for the mapping scripts; the site never needs it
     environment: { YOUTUBE_API_KEY: "" }
