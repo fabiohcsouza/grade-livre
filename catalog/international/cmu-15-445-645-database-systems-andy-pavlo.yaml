@@ -8,7 +8,8 @@ language: inglês
 translation: legenda automática
 translation_checked_at: '2026-12-02'
 free_certificate: false
-url: https://15445.courses.cs.cmu.edu
+url: https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq
 youtube_playlist: PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq
 verified: true
 note: Curso de implementação de SGBDs com aulas no YouTube do CMU Database Group.
+curation_note: O site do curso (15445.courses.cs.cmu.edu) não respondeu nas conferências de 2026-12; o link é a playlist oficial do CMU Database Group.

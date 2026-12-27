@@ -1,0 +1,38 @@
+---
+// /institutions/<slug>/, /professors/<slug>/ and /areas/<slug>/: every resource of one of them.
+import Base from "../../layouts/Base.astro";
+import ResourceList from "../../components/ResourceList.astro";
+import { describe, facetPath, facets, plural, subjectByName, subjectPath, titleOf, type Facet, type Group } from "../../lib/catalog";
+
+export const getStaticPaths = () =>
+  facets.flatMap((facet) => facet.groups.map((group) => ({ params: { kind: facet.kind, slug: group.slug }, props: { facet, group } })));
+const { facet, group } = Astro.props as { facet: Facet; group: Group };
+const n = group.resources.length;
+// its subjects, the ones with more of its sources first
+const count = new Map<string, number>();
+for (const r of group.resources) if (r.subject) count.set(r.subject, (count.get(r.subject) || 0) + 1);
+const studied = [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt")).map(([s]) => subjectByName.get(s)!);
+const description = describe(
+  `${group.name}: ${plural(n, "material gratuito", "materiais gratuitos")} no Grade Livre` +
+    (studied.length ? `, em ${studied.slice(0, 3).map((s) => s.name).join(", ")}${studied.length > 3 ? " e outras disciplinas" : ""}.` : "."),
+);
+---
+
+<Base title={titleOf(facetPath(facet, group))} description={description} nav="explore">
+  <nav class="crumbs" aria-label="Caminho"><a href={`/${facet.kind}/`}>{facet.title}</a></nav>
+  <section>
+    <h1>{group.name}</h1>
+    <p class="lead">Conferidos primeiro, depois os em português.</p>
+    {
+      studied.length > 0 && (
+        <div class="chips">
+          {studied.slice(0, 12).map((s) => (
+            <a class="chip" href={subjectPath(s)}>{s.name}</a>
+          ))}
+        </div>
+      )
+    }
+    <p class="small muted lcount">{plural(n, "fonte", "fontes")}</p>
+    <ResourceList resources={group.resources} />
+  </section>
+</Base>

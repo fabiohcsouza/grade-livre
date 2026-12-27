@@ -159,3 +159,13 @@ def test_map_grid_chains_keep_a_shared_tail_with_the_longest_chain():
         {"items": ["C"], "join": "D"},
         {"items": ["X", "Z"], "join": ""},
     ]
+
+
+@needs_web
+def test_institution_professor_and_area_pages_are_built_and_listed_in_the_sitemap():
+    sitemap = (b.WEB / "sitemap.xml").read_text(encoding="utf-8")
+    for kind in ("institutions", "professors", "areas"):
+        pages = list((b.WEB / kind).glob("*/index.html"))
+        assert pages and (b.WEB / kind / "index.html").is_file(), kind
+        for page in pages:
+            assert f"/{kind}/{page.parent.name}/</loc>" in sitemap, page

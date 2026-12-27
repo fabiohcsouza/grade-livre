@@ -130,17 +130,50 @@ for (const t of trails) for (const e of t.steps) if (e.resource) trailsByResourc
 const grouped = new Map<string, Resource[]>();
 for (const r of resources) if (r.subject) grouped.set(r.subject, [...(grouped.get(r.subject) || []), r]);
 const rank = (r: Resource) => (r.verified ? 0 : 2) + (isPortuguese(r) ? 0 : 1);
+const byRank = (list: Resource[]) => list.slice().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "pt"));
 export const subjects: Subject[] = [...grouped].map(([name, list]) => {
   const areas = new Map<string, number>();
   for (const r of list) areas.set(r.area, (areas.get(r.area) || 0) + 1);
   const area = [...areas].sort((a, b) => b[1] - a[1])[0][0] || "Multidisciplinar";
-  const ordered = list.slice().sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, "pt"));
-  return { name, slug: slug(name), area, resources: ordered };
+  return { name, slug: slug(name), area, resources: byRank(list) };
 });
 subjects.sort((a, b) => a.name.localeCompare(b.name, "pt"));
 export const subjectByName = new Map(subjects.map((s) => [s.name, s]));
 if (new Set(subjects.map((s) => s.slug)).size !== subjects.length) throw new Error("two subjects have the same slug");
 export const nextSubject = (s: string) => subjectByName.get(data.next[s]);
+
+// Institution, professor and area pages. Names that differ only in case or accents share a page. An institution or a
+// professor with a single resource gets none: it would repeat that resource's page.
+export type Group = { name: string; slug: string; resources: Resource[] };
+export type Facet = { kind: string; title: string; label: string; description: string; groups: Group[] };
+function facet(kind: string, title: string, label: string, description: string, min: number, namesOf: (r: Resource) => string[]): Facet {
+  const bySlug = new Map<string, Group>();
+  for (const r of resources)
+    for (const name of namesOf(r)) {
+      const key = slug(name);
+      if (!key) continue;
+      const g = bySlug.get(key) || { name, slug: key, resources: [] };
+      if (!g.resources.includes(r)) g.resources.push(r);
+      bySlug.set(key, g);
+    }
+  const groups = [...bySlug.values()]
+    .filter((g) => g.resources.length >= min)
+    .map((g) => ({ ...g, resources: byRank(g.resources) }))
+    .sort((a, b) => b.resources.length - a.resources.length || a.name.localeCompare(b.name, "pt"));
+  return { kind, title, label, description, groups };
+}
+export const facets: Facet[] = [
+  facet("institutions", "Instituições", "Instituição", "Universidades, escolas, empresas e canais com cursos gratuitos no Grade Livre.", 2, (r) => [inst(r)]),
+  facet("professors", "Professores", "Professor", "Professores com cursos gratuitos no Grade Livre.", 2, (r) => r.professors || []),
+  facet("areas", "Áreas", "Área", "Cursos, livros e plataformas gratuitos do Grade Livre por área.", 1, (r) => [r.area]),
+];
+export const facetPath = (f: Facet, g: Group) => `/${f.kind}/${g.slug}/`;
+// The page of one name, when it has one.
+export function facetLink(kind: string, name: string) {
+  const f = facets.find((x) => x.kind === kind)!;
+  const g = f.groups.find((x) => x.slug === slug(name));
+  return g && facetPath(f, g);
+}
 
 export const trailPath = (t: Trail) => `/trails/${t.id}/`;
 export const subjectPath = (s: Subject) => `/subjects/${s.slug}/`;
@@ -152,6 +185,7 @@ const named: [string, string, string][] = [
   ...trails.map((t): [string, string, string] => [trailPath(t), t.title, "Trilha"]),
   ...subjects.map((s): [string, string, string] => [subjectPath(s), s.name, "Disciplina"]),
   ...resources.map((r): [string, string, string] => [resourcePath(r), r.name, inst(r) || GROUPS[r.group] || r.type]),
+  ...facets.flatMap((f) => f.groups.map((g): [string, string, string] => [facetPath(f, g), g.name, f.label])),
 ];
 const uses = new Map<string, number>();
 for (const [, name] of named) uses.set(name, (uses.get(name) || 0) + 1);
@@ -159,4 +193,4 @@ const titles = new Map(named.map(([path, name, extra]) => [path, uses.get(name)!
 export const titleOf = (path: string) => titles.get(path)!;
 
 // Every page this project generates, for the sitemap.
-export const pages = ["/trails/", "/subjects/", ...named.map(([path]) => path)];
+export const pages = ["/trails/", "/subjects/", ...facets.map((f) => `/${f.kind}/`), ...named.map(([path]) => path)];

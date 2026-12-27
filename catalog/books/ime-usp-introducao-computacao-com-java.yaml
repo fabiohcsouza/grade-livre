@@ -6,12 +6,8 @@ area: Computação
 topic: Java
 subject: Java
 level: básico
-url: http://ccsl.ime.usp.br/files/publications/files/2008/intro-java-cc.pdf
-verified: false
+url: https://web.archive.org/web/20240420225641/https://ccsl.ime.usp.br/files/publications/files/2008/intro-java-cc.pdf
+verified: true
 note: Livro de introdução à computação usando Java, do IME-USP.
-curation_note: 'Encontrado na free-programming-books (CC BY 4.0), books/free-programming-books-pt_BR.md:261. Link não aberto
-  na conferência: verificar. Não abriu na conferência de 2026-12-02 (servidor sem resposta); tentar de novo. Em 2026-12-02
-  o servidor ccsl.ime.usp.br recusou a conexão (www.ime.usp.br abre); o Internet Archive tem o PDF de 2024-08. Em 2026-12-12
-  o ccsl.ime.usp.br não respondeu de uma rede no Brasil nem de fora; as páginas dos autores no IME não têm o PDF e não
-  achamos outra cópia oficial.'
+curation_note: 'Cópia do Internet Archive do PDF no ccsl.ime.usp.br, que não responde. Encontrado na free-programming-books (CC BY 4.0). Conferida em 2026-12-27.'
 added: '2026-12-02'

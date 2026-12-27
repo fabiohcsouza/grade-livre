@@ -5,10 +5,9 @@ What was left for later. The RFxx codes number the requirements the project star
 ## Order
 
 1. The broken links the weekly check reports
-   ([issue 61](https://github.com/fabiohcsouza/grade-livre/issues/61)). On 2026-12-26 five still failed and had no
-   official replacement: freetechbooks, livroaberto.ibict.br, ccsl.ime.usp.br, campusvirtual.fiocruz.br and
-   15445.courses.cs.cmu.edu.
-2. Pages for search engines: institution, professor and area pages (RF09), structured data per page (RF24).
+   ([issue 61](https://github.com/fabiohcsouza/grade-livre/issues/61)). What is left are refusals to the robot and
+   campusvirtual.fiocruz.br, which opens in a browser but sends an incomplete certificate chain.
+2. Pages for search engines: structured data per page (RF24).
 3. Sign-in on the public site, after a tested backup of the accounts and a minimum age in the terms.
 4. The AI assistant on the public site, with a spending limit.
 
@@ -23,7 +22,8 @@ Ratings, public trails, goals and profiles (V1) need sign-in, so they come after
 - [x] Long cache for `/_astro/` in `app/main.py` (the file names carry a hash), as `/assets/` already has
 - [x] Link the single page to the static pages (trail, subject, resource), so crawlers also reach them from `/`
 - [ ] The curriculum grid (`trailGrid`) on the static trail page; today it has the strip and the steps
-- [ ] Institution, professor and area pages (RF09)
+- [x] Institution, professor and area pages (RF09): `/institutions/`, `/professors/`, `/areas/`; an institution or a
+  professor needs two resources to get a page
 - [ ] Share image and structured course data per page (RF24)
 - [x] Search tolerant of accents and typos (RF02): hand-written, against an index of the catalog's words, in explore
   and the list pages ([architecture](docs/architecture.md))
