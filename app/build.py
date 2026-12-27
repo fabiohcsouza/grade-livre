@@ -9,7 +9,8 @@ The build writes into a temporary folder inside dist/ and moves the result in on
 so an invalid catalog leaves the working site in place. It replaces only what a build writes (the names it
 lists in dist/.build), never other files in the folder.
 
-The static pages built by web/ (Astro: /trails/, /subjects/, /resources/, sitemap.xml) are copied in too,
+The static pages built by web/ (Astro: /trails/, /subjects/, /resources/, /institutions/,
+/professors/, /areas/, sitemap.xml) are copied in too,
 when web/dist/ exists (uv run task web).
 """
 

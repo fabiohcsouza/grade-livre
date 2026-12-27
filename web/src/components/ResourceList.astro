@@ -1,0 +1,22 @@
+---
+// The list of resources of a subject, institution, professor or area page.
+import Meta from "./Meta.astro";
+import { resourcePath, who, type Resource } from "../lib/catalog";
+
+const { resources } = Astro.props as { resources: Resource[] };
+---
+
+<div class="list">
+  {
+    resources.map((r) => (
+      <article class="item">
+        <div class="main">
+          <a class="t" href={resourcePath(r)}>{r.name}</a>
+          {who(r) && <p class="src">{who(r)}</p>}
+          {r.note && <p class="note">{r.note}</p>}
+          <Meta resource={r} />
+        </div>
+      </article>
+    ))
+  }
+</div>

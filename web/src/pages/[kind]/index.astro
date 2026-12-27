@@ -1,0 +1,25 @@
+---
+// /institutions/, /professors/ and /areas/: every page of that kind, the ones with more sources first.
+import Base from "../../layouts/Base.astro";
+import { facetPath, facets, type Facet } from "../../lib/catalog";
+
+export const getStaticPaths = () => facets.map((facet) => ({ params: { kind: facet.kind }, props: { facet } }));
+const { facet } = Astro.props as { facet: Facet };
+---
+
+<Base title={facet.title} description={facet.description} nav="explore">
+  <section>
+    <h1>{facet.title}</h1>
+    <p class="lead">O número é quantas fontes cada um tem.</p>
+    <div class="chips">
+      {
+        facet.groups.map((g) => (
+          <a class="chip" href={facetPath(facet, g)}>
+            {g.name}
+            <span class="n">{g.resources.length}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>

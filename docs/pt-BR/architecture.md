@@ -18,7 +18,7 @@ scripts/build_data.py ───────────────► dist/data
         │                              dist/videos.json ◄─┘  (aulas: videos.json sem o `skip`; vn, vs no data.json)
         ▼
 app/build.py: site/index.html ──► dist/index.html + dist/assets/app.<hash>.css, app.<hash>.js   (separados pela CSP)
-        │     + web/dist/ ──────► dist/trails/, subjects/, resources/, sitemap.xml, robots.txt, _astro/
+        │     + web/dist/ ──────► dist/trails/, subjects/, resources/, institutions/, professors/, areas/, sitemap.xml, robots.txt, _astro/
         │           ▲
         │           │ astro build em web/ (uv run task web): lê dist/data.json e o <style> de site/index.html
         ▼
@@ -60,7 +60,9 @@ visitante → proxy reverso (TLS) → contêiner (127.0.0.1:8003) → app/main.p
   estáticas de `web/dist/` como estão; `uv run task web` as refaz.
 - O app de página única cuida de `/` e das suas rotas com hash (`#trail-<id>`, `#res-<id>`, `#explore`…). As páginas
   estáticas ficam em `/trails/<id>/`, `/subjects/<slug>/` (kebab case ASCII do nome da disciplina) e
-  `/resources/<id>/`, com `/trails/` e `/subjects/` como índices. Elas não têm script: os links para o app
+  `/resources/<id>/`, com `/trails/` e `/subjects/` como índices. `/institutions/<slug>/`, `/professors/<slug>/` e
+  `/areas/<slug>/` (e seus índices) listam os materiais de cada um; instituição ou professor com um único material não
+  ganha página. Elas não têm script: os links para o app
   (`/#trail-<id>`, "Abrir no app") levam aonde ficam o progresso, as curtidas e o salvamento. No outro sentido, o
   app liga cada material, trilha e disciplina à sua página estática ("Página pública"), o rodapé liga `/trails/`,
   `/subjects/` e `/sitemap.xml`, e um bloco `<noscript>` faz o mesmo, para que os buscadores cheguem às páginas a

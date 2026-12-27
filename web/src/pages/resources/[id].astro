@@ -3,7 +3,7 @@
 import Base from "../../layouts/Base.astro";
 import Meta from "../../components/Meta.astro";
 import {
-  GROUPS, byId, clock, describe, hours, inst, lang, lessonsOf, nextSubject, plural, resourcePath, resources, safeUrl,
+  GROUPS, byId, clock, describe, facetLink, hours, inst, lang, lessonsOf, nextSubject, plural, resourcePath, resources, safeUrl,
   subjectByName, subjectPath, titleOf, trailPath, trailsByResource, verb, who, type Resource,
 } from "../../lib/catalog";
 
@@ -19,6 +19,9 @@ const next = r.subject ? nextSubject(r.subject) : undefined;
 const usedIn = (trailsByResource.get(r.id) || []).map((t) => ({ t, i: t.steps.findIndex((e) => e.resource === r.id) }));
 const practice = (r.practice || []).map((id) => byId.get(id)).filter((x) => x !== undefined);
 const lessons = lessonsOf(r);
+const linked = (kind: string, names: string[]) => names.map((name) => ({ name, href: facetLink(kind, name) }));
+const people = linked("professors", r.professors || []);
+const school = inst(r) ? linked("institutions", [inst(r)])[0] : undefined;
 const description = describe(r.note || `${r.name}${who(r) ? `, de ${who(r)}` : ""}. ${r.subject || r.topic || r.area}, em ${lang(r)}.`);
 ---
 
@@ -106,7 +109,9 @@ const description = describe(r.note || `${r.name}${who(r) ? `, de ${who(r)}` : "
         <h3>Detalhes</h3>
         <dl class="dl">
           <dt>Tipo</dt><dd>{r.type}</dd>
-          {r.area && (<><dt>Área</dt><dd>{r.area}</dd></>)}
+          {r.area && (<><dt>Área</dt><dd><a href={facetLink("areas", r.area)}>{r.area}</a></dd></>)}
+          {school && (<><dt>Instituição</dt><dd>{school.href ? <a href={school.href}>{school.name}</a> : school.name}</dd></>)}
+          {people.length > 0 && (<><dt>Professor</dt><dd>{people.map((p, i) => <>{i > 0 && ", "}{p.href ? <a href={p.href}>{p.name}</a> : p.name}</>)}</dd></>)}
           {subject && (<><dt>Disciplina</dt><dd><a href={subjectPath(subject)}>{subject.name}</a></dd></>)}
           {r.topic && (<><dt>Tema</dt><dd>{r.topic}</dd></>)}
           {r.level && (<><dt>Nível</dt><dd>{r.level}</dd></>)}

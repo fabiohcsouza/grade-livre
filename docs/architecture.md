@@ -18,7 +18,7 @@ scripts/build_data.py ───────────────► dist/data
         │                              dist/videos.json ◄─┘  (lessons: videos.json minus `skip`; vn, vs in data.json)
         ▼
 app/build.py: site/index.html ──► dist/index.html + dist/assets/app.<hash>.css, app.<hash>.js   (split out for the CSP)
-        │     + web/dist/ ──────► dist/trails/, subjects/, resources/, sitemap.xml, robots.txt, _astro/
+        │     + web/dist/ ──────► dist/trails/, subjects/, resources/, institutions/, professors/, areas/, sitemap.xml, robots.txt, _astro/
         │           ▲
         │           │ astro build in web/ (uv run task web): reads dist/data.json and the <style> of site/index.html
         ▼
@@ -58,7 +58,8 @@ visitor → reverse proxy (TLS) → container (127.0.0.1:8003) → app/main.py
   pages from `web/dist/` as they are; `uv run task web` rebuilds them.
 - The single-page app owns `/` and its hash routes (`#trail-<id>`, `#res-<id>`, `#explore`…). The static pages
   live at `/trails/<id>/`, `/subjects/<slug>/` (ASCII kebab case of the subject name) and `/resources/<id>/`, with
-  `/trails/` and `/subjects/` as indexes. They have no script: links to the app (`/#trail-<id>`, "Abrir no app")
+  `/trails/` and `/subjects/` as indexes. `/institutions/<slug>/`, `/professors/<slug>/` and `/areas/<slug>/` (and
+  their indexes) list the resources of each; an institution or a professor with a single resource gets no page. They have no script: links to the app (`/#trail-<id>`, "Abrir no app")
   are where progress, likes and saving happen. The other way round, the app links each resource, trail and subject
   to its static page ("Página pública"), the footer links `/trails/`, `/subjects/` and `/sitemap.xml`, and a
   `<noscript>` block does the same, so crawlers reach the pages from `/`. `slugOf` in the app and `slug` in

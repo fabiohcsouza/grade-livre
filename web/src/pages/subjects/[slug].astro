@@ -1,8 +1,8 @@
 ---
 // /subjects/<slug>/: every resource of one subject, verified first, then in Portuguese first.
 import Base from "../../layouts/Base.astro";
-import Meta from "../../components/Meta.astro";
-import { describe, inst, nextSubject, plural, resourcePath, subjectPath, subjects, titleOf, who, type Subject } from "../../lib/catalog";
+import ResourceList from "../../components/ResourceList.astro";
+import { describe, inst, nextSubject, plural, subjectPath, subjects, titleOf, type Subject } from "../../lib/catalog";
 
 export const getStaticPaths = () => subjects.map((subject) => ({ params: { slug: subject.slug }, props: { subject } }));
 const { subject } = Astro.props as { subject: Subject };
@@ -24,19 +24,6 @@ const description = describe(
     </div>
     <p class="lead">Área: {subject.area}. Conferidos primeiro, depois os em português.</p>
     <p class="small muted lcount">{plural(n, "fonte", "fontes")}</p>
-    <div class="list">
-      {
-        subject.resources.map((r) => (
-          <article class="item">
-            <div class="main">
-              <a class="t" href={resourcePath(r)}>{r.name}</a>
-              {who(r) && <p class="src">{who(r)}</p>}
-              {r.note && <p class="note">{r.note}</p>}
-              <Meta resource={r} />
-            </div>
-          </article>
-        ))
-      }
-    </div>
+    <ResourceList resources={subject.resources} />
   </section>
 </Base>
