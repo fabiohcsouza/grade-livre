@@ -73,7 +73,6 @@ YAML (catalog/, trails/, decks/) ──► validation ──► data.json ─┬
 | [Development](docs/development.md)   | tasks, YouTube scripts, how to change the interface               |
 | [Design](docs/design.md)             | colors, type, the grid, text rules                                |
 | [Security](docs/security.md)         | what is implemented; rules in [SECURITY.md](SECURITY.md)          |
-| [Decisions](docs/decisions.md)       | stack, names, sources, rules                                      |
 | [TODO](TODO.md)                      | what was left for later                                           |
 
 ## Contribute

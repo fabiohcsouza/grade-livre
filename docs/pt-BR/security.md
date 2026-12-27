@@ -37,6 +37,14 @@ O que está implementado hoje.
   porta só em `127.0.0.1`.
 - **Dependências:** `pip-audit`, `bandit` e `npm audit` (web/) na CI. As versões são atualizadas à mão; o
   Dependabot vigia falhas de segurança conhecidas.
+- **Fontes da IA:** o modelo nunca recebe transcrição do YouTube raspada de página. As fontes são canais parceiros
+  (OAuth nas próprias legendas), material aberto de curso e as anotações e PDFs do próprio estudante. O que é gerado
+  para um vídeo só é compartilhado com todos depois da revisão da curadoria.
+- **Páginas legais:** "Privacidade" e "Termos de uso" descrevem só o que o site faz hoje, e mudam antes do que descrevem.
+  A Cloudflare só é citada quando a visita passou por ela (o `/api/me` lê o cabeçalho `cf-ray`). O endereço de contato
+  vem de `CONTACT_EMAIL`; nada no código o cita. Não é parecer jurídico.
+- **Doações:** o pagamento acontece fora do site. O QR code do Pix é desenhado pelo servidor e leva o nome do projeto,
+  não o de uma pessoa: o banco de quem paga mostra o titular da chave.
 - **Conteúdo de terceiros:** nomes, notas e links do catálogo são escapados antes de virar HTML; links externos só
   `http(s)`, com `rel="noopener noreferrer"`.
 - **Nada baixado:** o projeto só indexa. Os vídeos tocam no player oficial; livros e cursos abrem na fonte.

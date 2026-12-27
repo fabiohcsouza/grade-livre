@@ -35,6 +35,14 @@ What is implemented today.
   `127.0.0.1`.
 - **Dependencies:** `pip-audit`, `bandit` and `npm audit` (web/) in CI. Versions are updated by hand; Dependabot
   watches for known vulnerabilities.
+- **AI sources:** the model never receives YouTube transcripts scraped from pages. Its sources are partner channels
+  (OAuth on their own captions), open course material and the student's own notes and PDFs. What is generated for a
+  video is shared with everyone only after curation review.
+- **Legal pages:** "Privacidade" and "Termos de uso" describe only what the site does today, and change before what they
+  describe changes. Cloudflare is named only when the visit came through it (`/api/me` reads the `cf-ray` header). The
+  contact address comes from `CONTACT_EMAIL`; nothing in the code names it. Not a legal opinion.
+- **Donations:** payment happens outside the site. The Pix QR code is drawn by the server and carries the project's
+  name, not a person's: the payer's bank shows who holds the key.
 - **Third-party content:** catalog names, notes and links are escaped before they become HTML; external links only
   `http(s)`, with `rel="noopener noreferrer"`.
 - **Nothing downloaded:** the project only indexes. Videos play in the official player; books and courses open at

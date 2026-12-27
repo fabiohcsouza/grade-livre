@@ -4,7 +4,7 @@
 
 O catálogo é dado versionado no git; o site é gerado a partir dele. Hoje o site é uma página única mais páginas
 estáticas e indexáveis geradas pelo Astro (uma por trilha, disciplina e material, com sitemap), todas servidas por um
-app FastAPI mínimo. A migração leva as telas da página única para o Astro, uma a uma ([decisões](decisions.md)).
+app FastAPI mínimo. A migração leva as telas da página única para o Astro, uma a uma.
 
 ## Hoje
 
@@ -42,10 +42,11 @@ visitante → proxy reverso (TLS) → contêiner (127.0.0.1:8003) → app/main.p
   trocar duas vizinhas conta como uma), então `calclo` acha Cálculo e `pyton` acha Python; o explorar põe as palavras
   mais próximas primeiro. As palavras distintas (~7.000) são indexadas quando uma caixa de busca recebe o foco, sem
   biblioteca; cada tecla leva menos de 25 ms no catálogo inteiro.
-- Progresso, trilhas salvas, revisões e dias de estudo ficam salvos na conta (`app/accounts.py`), um JSON por
-  conta; sem conta, nada fica salvo. Quando o servidor não tem provedor de login configurado (o `/api/me` informa),
-  e na prévia no claude.ai, a página guarda no `localStorage`; um primeiro login depois leva essa cópia para a
-  conta.
+- Progresso, trilhas salvas, revisões e dias de estudo ficam salvos na conta (`app/accounts.py`), um JSON por conta; sem
+  conta, nada fica salvo. Um salvamento de quem não viu o mais novo é recusado (409), e o navegador junta as duas cópias
+  e salva de novo, então nenhum aparelho perde trabalho. Quando o servidor não tem provedor de login configurado (o
+  `/api/me` informa), e na prévia no claude.ai, a página guarda no `localStorage`; um primeiro login depois leva essa
+  cópia para a conta.
 - Aulas: o `videos.json` (`{resource_id: [[video_id, título, segundos, incorporável], ...]}`) carrega uma vez, na
   primeira página de material ou de trilha, ou nas páginas com cards de trilha depois de alguma aula vista. As aulas
   vistas ficam em `S.watched = {video_id: "AAAA-MM-DD"}`. A fração de uma etapa é aulas vistas sobre o total (1 quando

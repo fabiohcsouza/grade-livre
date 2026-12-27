@@ -13,6 +13,11 @@ Regras para o que entra, como cada material é descrito e como as duplicatas apa
 
 Plataformas com parte paga entram com `cost: gratuito com parte paga`, e a nota diz o que é pago.
 
+Sites e repositórios que distribuem cópias de livros pagos (WeLib, Libgen, Z-Library, Anna's Archive, BibliotecaDev)
+ficam de fora, mesmo quando indicados. O edX entra como plataforma, não curso por curso: o acesso gratuito costuma
+acabar depois de 7 dias, e lá não há filtro de cursos gratuitos. O CS50 para alunos de Direito de Harvard (2025) fica
+de fora: foi uma turma presencial, com prazos.
+
 ## Grupos
 
 | Pasta                 | O que tem                                                                        |
@@ -119,7 +124,7 @@ entra com `pending:` no lugar de `resource:`, o tema e um comentário sobre o qu
 O site mostra a etapa como pendente na grade, na faixa e na lista, com um botão que abre o formulário de sugestão já
 preenchido. Quando aparece um material, ele entra no catálogo e a etapa troca `pending:` por `resource:`.
 
-Cada trilha cita em `sources` de onde vem a sequência de temas: currículos abertos (OSSU, MIT; Universidade Livre,
+O Exercism (MIT) também é fonte. Cada trilha cita em `sources` de onde vem a sequência de temas: currículos abertos (OSSU, MIT; Universidade Livre,
 MIT; coding-interview-university, CC BY-SA 4.0), a lista free-programming-books (CC BY 4.0) e a documentação oficial
 da linguagem. O roadmap.sh não é usado: a licença dele não permite reaproveitar o conteúdo fora do uso pessoal. Listas
 sem licença (cs-video-courses, awesome-courses) e o currículo do freeCodeCamp (todos os direitos reservados) também

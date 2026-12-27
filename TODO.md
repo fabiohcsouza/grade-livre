@@ -1,7 +1,6 @@
 # TODO
 
-What was left for later. The RFxx codes number the requirements the project started from; decisions are in
-[docs/decisions.md](docs/decisions.md).
+What was left for later. The RFxx codes number the requirements the project started from.
 
 ## Order
 

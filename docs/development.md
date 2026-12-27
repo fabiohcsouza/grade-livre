@@ -42,8 +42,8 @@ uv run --env-file .env python scripts/check_captions.py
 ```
 
 The quota is 10,000 units per day. Listing a channel or playlist costs 1; a search costs 100; captions cost 50 per
-video, so `check_captions.py` skips what was checked in the last 30 days. When the quota runs out, the scripts stop
-and keep what they already did.
+video, so `check_captions.py` skips what was checked in the last 30 days. When the quota runs out, the scripts stop and
+keep what they already did. The project stays on the free quota; an increase, if ever needed, is a free audit request.
 
 What the API returns stays in `build/youtube/`, outside git: the API terms do not allow storing titles and counts
 for more than 30 days. The catalog keeps only what curation wrote. `map_youtube.py` writes one file per channel,
@@ -135,3 +135,10 @@ version in `pyproject.toml` or its commit is not on `main`. A merge alone publis
 the `refresh` workflow publishes the last release again, with new lessons.
 
 Up to `v0.35.0` there is one tag per commit, without notes.
+
+## Kept on purpose
+
+These differ from the maintainer's usual project layout and stay as they are: `main` as the default branch;
+`compose.yml` and the `.dockerignore` in `docker/`; images of the docs in `docs/screenshots/`; settings read from
+`os.environ`; httpx; the current ruff rules; SQLite, Astro and the site's own CSS; Actions pinned by commit hash;
+pending work in `TODO.md`; `site/index.html` as one file until its views move to Astro.

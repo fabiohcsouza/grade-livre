@@ -4,6 +4,8 @@ English · [Português](pt-BR/design.md)
 
 The reference is the curriculum grid (grade curricular), drawn with the shadcn/ui look: quiet neutrals and one color per meaning.
 
+The name, Grade Livre, says what the site is: "grade" is the curriculum grid, and the grid is open and free.
+
 ## Principles
 
 - Style follows shadcn/ui: neutral zinc surfaces, 1px borders, 8–10px radius, near-black primary buttons, almost
@@ -13,6 +15,8 @@ The reference is the curriculum grid (grade curricular), drawn with the shadcn/u
   course flowchart. Solid is required, dashed is elective, green is done, amber is pending.
 - Cards for things that open (trails, featured items, catalog sections); long result lists are rows.
 - The home page: search with filters, the catalog in six rows, featured carousel, trails, subjects.
+  "Mais curtidos" (most liked) and "Mais acessados" (most opened: distinct people who opened the link) are plain lists
+  that show up only when they have data. Featured tabs were tested and removed.
 
 ![A trail's page, with the grid: one column per module, dashed boxes for elective steps](screenshots/trail-dark.png)
 
@@ -114,3 +118,7 @@ Short, direct, no slogans. Each sentence states one fact. Titles are one or two 
 "com curadoria". No bold label in the middle of a sentence, no all caps in
 labels, no "Do X ao Y" (from X to Y) in series. A button says what happens ("Salvar trilha", save trail; "Abrir
 plataforma", open platform). An error says what happened and what to do.
+
+"Disciplinas", not "Matérias" (both mean subjects), with short and direct names ("Python", "Redes", "Algoritmos"). The
+menu: Trilhas, Disciplinas, Explorar, Mapa, Mais (Livros, Repositórios, Plataformas, Perfis, Minhas trilhas, Revisar
+cards) and Indicar. Tabs and rows of filter chips were tested and removed in favor of "Filtros".

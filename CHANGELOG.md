@@ -2,7 +2,7 @@
 
 What changed for who uses the site, newest first; the same notes are on each
 [GitHub release](https://github.com/fabiohcsouza/grade-livre/releases). Up to `v0.35.0` there is one tag per commit,
-without notes. Decisions are in [docs/decisions.md](docs/decisions.md), what is left in [TODO.md](TODO.md).
+without notes. What is left is in [TODO.md](TODO.md).
 
 ## Unreleased
 

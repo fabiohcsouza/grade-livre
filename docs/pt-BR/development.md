@@ -42,8 +42,9 @@ uv run --env-file .env python scripts/check_captions.py
 ```
 
 A cota é de 10.000 unidades por dia. Listar um canal ou playlist custa 1; uma busca custa 100; legendas custam 50 por
-vídeo, então `check_captions.py` pula o que foi conferido nos últimos 30 dias. Quando a cota acaba, os scripts param
-e guardam o que já fizeram.
+vídeo, então `check_captions.py` pula o que foi conferido nos últimos 30 dias. Quando a cota acaba, os scripts param e
+guardam o que já fizeram. O projeto fica na cota gratuita; um aumento, se um dia for preciso, é um pedido de auditoria
+gratuito.
 
 O que a API devolve fica em `build/youtube/`, fora do git: os termos da API não permitem guardar títulos e contagens
 por mais de 30 dias. O catálogo guarda só o que a curadoria escreveu. `map_youtube.py` escreve um arquivo por canal,
@@ -136,3 +137,10 @@ A tag inicia o workflow `image`, que publica a imagem como `0.35.1` e `latest`; 
 workflow `refresh` publica de novo a última release, com as aulas novas.
 
 Até a `v0.35.0` há uma tag por commit, sem notas.
+
+## Mantido de propósito
+
+Isto difere do layout habitual dos projetos do mantenedor e fica como está: `main` como branch padrão; `compose.yml`
+e o `.dockerignore` em `docker/`; imagens da documentação em `docs/screenshots/`; configurações lidas de `os.environ`;
+httpx; as regras atuais do ruff; SQLite, Astro e o CSS próprio do site; Actions fixadas pelo hash do commit; pendências
+no `TODO.md`; `site/index.html` em um arquivo só até as telas passarem para o Astro.
