@@ -29,13 +29,13 @@ and anyone can suggest a resource or a change through an issue.
 ![The home page](web/public/link-preview.png)
 
 <p>
-  <img src="docs/screenshots/trail-dark.png" alt="A trail, with the module grid" width="49%">
-  <img src="docs/screenshots/resource-light.png" alt="A resource page" width="49%">
+  <img src="docs/assets/images/trail-dark.png" alt="A trail, with the module grid" width="49%">
+  <img src="docs/assets/images/resource-light.png" alt="A resource page" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/map-dark.png" alt="The subject map" width="49%">
-  <img src="docs/screenshots/phone-home.png" alt="The home page on a phone" width="24%">
-  <img src="docs/screenshots/phone-review.png" alt="Card review on a phone" width="24%">
+  <img src="docs/assets/images/map-dark.png" alt="The subject map" width="49%">
+  <img src="docs/assets/images/phone-home.png" alt="The home page on a phone" width="24%">
+  <img src="docs/assets/images/phone-review.png" alt="Card review on a phone" width="24%">
 </p>
 
 ## Run

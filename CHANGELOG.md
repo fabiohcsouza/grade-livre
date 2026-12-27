@@ -4,6 +4,10 @@ What changed for who uses the site, newest first; the same notes are on each
 [GitHub release](https://github.com/fabiohcsouza/grade-livre/releases). Up to `v0.35.0` there is one tag per commit,
 without notes. What is left is in [TODO.md](TODO.md).
 
+## 0.35.7 (2026-12-27)
+
+- No change on the site: the screenshots of the docs moved to `docs/assets/images/`.
+
 ## 0.35.6 (2026-12-27)
 
 - Pages for each institution, professor and area, linked from the footer and from each resource page.

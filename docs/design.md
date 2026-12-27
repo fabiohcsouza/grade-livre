@@ -18,9 +18,9 @@ The name, Grade Livre, says what the site is: "grade" is the curriculum grid, an
   "Mais curtidos" (most liked) and "Mais acessados" (most opened: distinct people who opened the link) are plain lists
   that show up only when they have data. Featured tabs were tested and removed.
 
-![A trail's page, with the grid: one column per module, dashed boxes for elective steps](screenshots/trail-dark.png)
+![A trail's page, with the grid: one column per module, dashed boxes for elective steps](assets/images/trail-dark.png)
 
-![The map: the subjects of each area in study order](screenshots/map-dark.png)
+![The map: the subjects of each area in study order](assets/images/map-dark.png)
 
 ## Color
 

@@ -139,6 +139,6 @@ Up to `v0.35.0` there is one tag per commit, without notes.
 ## Kept on purpose
 
 These differ from the maintainer's usual project layout and stay as they are: `main` as the default branch;
-`compose.yml` and the `.dockerignore` in `docker/`; images of the docs in `docs/screenshots/`; settings read from
+`compose.yml` and the `.dockerignore` in `docker/`; images of the docs in `docs/assets/images/`; settings read from
 `os.environ`; httpx; the current ruff rules; SQLite, Astro and the site's own CSS; Actions pinned by commit hash;
 pending work in `TODO.md`; `site/index.html` as one file until its views move to Astro.
