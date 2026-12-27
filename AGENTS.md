@@ -45,7 +45,8 @@ image build). `image` publishes the image from the tag of a release, `refresh` r
 | `app/ai.py`, `app/accounts.py`                          | the AI assistant (OpenRouter); sign-in, sessions and the saved state (SQLite in `DATA_DIR`)                                                                        |
 | `design/tokens.json`                                    | design tokens: colors, fonts, radius, control heights (`tests/test_tokens.py`)                                                                                     |
 | `docker/`, `.github/`                                   | Dockerfile (dev/prod targets), compose; CI that publishes the image to GHCR                                                                                        |
-| `docs/`                                                 | architecture, catalog, development, design, security, decisions; `docs/pt-BR/` mirrors them; `log.md` is the work log                                              |
+| `docs/`                                                 | architecture, catalog, development, design, security, decisions; `docs/pt-BR/` mirrors them                                                                        |
+| `CHANGELOG.md`                                          | what changed in each release                                                                                                                                       |
 | `TODO.md`                                               | what was left for later                                                                                                                                            |
 | `LICENSE`                                               | MIT, for the code; the catalog, trails and decks are CC BY 4.0, stated in the README                                                                               |
 
@@ -83,8 +84,9 @@ image build). `image` publishes the image from the tag of a release, `refresh` r
 
 - English is the default; `README.pt-BR.md`, `CONTRIBUTING.pt-BR.md`, `SECURITY.pt-BR.md` and `docs/pt-BR/` mirror it.
   When you change an English doc, change its Portuguese mirror in the same commit.
-- Each doc starts with the language switch line under the title. `TODO.md` and `docs/log.md` have no mirror.
-- `docs/log.md` gets one entry per work session, newest first: what was done and why, what was checked, what is left.
+- Each doc starts with the language switch line under the title. `TODO.md` and `CHANGELOG.md` have no mirror.
+- History goes in `CHANGELOG.md` (what changed for who uses the site, under "Unreleased" until the release), the reason
+  for a decision in `docs/decisions.md`, what is left in `TODO.md`. There is no work log.
 
 ## Artifacts
 

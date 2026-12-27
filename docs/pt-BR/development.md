@@ -124,8 +124,8 @@ docker run --rm --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8013:8000 g
 ## Versões e releases
 
 Cada release é o próximo patch (`0.35.1` → `0.35.2`), seja qual for o tamanho. O pull request dela sobe a `version` do
-`pyproject.toml` e roda `uv lock`. Depois do merge, a release cria a tag, com notas sobre o que mudou para quem usa o
-site:
+`pyproject.toml`, roda `uv lock` e dá nome à versão no `CHANGELOG.md`. Depois do merge, a release cria a tag, com as
+mesmas notas:
 
 ```bash
 gh release create v0.35.1 --target main --title v0.35.1 --notes "O que mudou"

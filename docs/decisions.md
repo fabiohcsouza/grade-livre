@@ -7,6 +7,9 @@ English · [Português](pt-BR/decisions.md)
 - **Cloudflare on the privacy page:** `/api/me` says whether the visit came through Cloudflare (the `cf-ray` header it
   adds), and "Privacidade" names it only then. A copy of the site hosted without it does not claim otherwise, and there
   is nothing to set. The privacy page and the terms now carry separate dates.
+- **edX as a platform, not course by course:** its free access usually ends after 7 days, and it has no filter for free
+  courses.
+- **CS50 for Harvard Law students (2025) stays out:** it was an in-person class with deadlines.
 
 ## 2026-12-23
 

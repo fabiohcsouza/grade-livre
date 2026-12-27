@@ -7,6 +7,9 @@
 - **Cloudflare na página de privacidade:** o `/api/me` diz se a visita passou pela Cloudflare (pelo cabeçalho `cf-ray`,
   que ela acrescenta), e "Privacidade" só a cita nesse caso. Uma cópia do site hospedada sem ela não afirma o contrário,
   e não há nada para configurar. A página de privacidade e os termos passam a ter datas separadas.
+- **edX como plataforma, não curso por curso:** o acesso gratuito costuma acabar depois de 7 dias, e lá não há filtro
+  de cursos gratuitos.
+- **O CS50 para alunos de Direito de Harvard (2025) fica de fora:** foi uma turma presencial, com prazos.
 
 ## 23/12/2026
 
