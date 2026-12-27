@@ -29,13 +29,13 @@ qualquer pessoa pode sugerir um material ou uma mudança por uma issue.
 ![A página inicial](web/public/link-preview.png)
 
 <p>
-  <img src="docs/screenshots/trail-dark.png" alt="Uma trilha, com a grade de módulos" width="49%">
-  <img src="docs/screenshots/resource-light.png" alt="A página de um material" width="49%">
+  <img src="docs/assets/images/trail-dark.png" alt="Uma trilha, com a grade de módulos" width="49%">
+  <img src="docs/assets/images/resource-light.png" alt="A página de um material" width="49%">
 </p>
 <p>
-  <img src="docs/screenshots/map-dark.png" alt="O mapa de disciplinas" width="49%">
-  <img src="docs/screenshots/phone-home.png" alt="A página inicial no celular" width="24%">
-  <img src="docs/screenshots/phone-review.png" alt="Revisão de cards no celular" width="24%">
+  <img src="docs/assets/images/map-dark.png" alt="O mapa de disciplinas" width="49%">
+  <img src="docs/assets/images/phone-home.png" alt="A página inicial no celular" width="24%">
+  <img src="docs/assets/images/phone-review.png" alt="Revisão de cards no celular" width="24%">
 </p>
 
 ## Rodar

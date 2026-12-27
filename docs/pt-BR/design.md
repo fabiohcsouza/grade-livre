@@ -18,9 +18,9 @@ O nome, Grade Livre, diz o que o site é: a grade do curso, aberta e gratuita.
   "Mais curtidos" e "Mais acessados" (pessoas diferentes que abriram o link) são listas simples que só aparecem quando
   têm dados. Abas de destaques foram testadas e tiradas.
 
-![A página de uma trilha, com a grade: uma coluna por módulo, caixas tracejadas para etapas eletivas](../screenshots/trail-dark.png)
+![A página de uma trilha, com a grade: uma coluna por módulo, caixas tracejadas para etapas eletivas](../assets/images/trail-dark.png)
 
-![O mapa: as disciplinas de cada área na ordem de estudo](../screenshots/map-dark.png)
+![O mapa: as disciplinas de cada área na ordem de estudo](../assets/images/map-dark.png)
 
 ## Cor
 

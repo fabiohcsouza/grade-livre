@@ -141,6 +141,6 @@ Até a `v0.35.0` há uma tag por commit, sem notas.
 ## Mantido de propósito
 
 Isto difere do layout habitual dos projetos do mantenedor e fica como está: `main` como branch padrão; `compose.yml`
-e o `.dockerignore` em `docker/`; imagens da documentação em `docs/screenshots/`; configurações lidas de `os.environ`;
+e o `.dockerignore` em `docker/`; imagens da documentação em `docs/assets/images/`; configurações lidas de `os.environ`;
 httpx; as regras atuais do ruff; SQLite, Astro e o CSS próprio do site; Actions fixadas pelo hash do commit; pendências
 no `TODO.md`; `site/index.html` em um arquivo só até as telas passarem para o Astro.
