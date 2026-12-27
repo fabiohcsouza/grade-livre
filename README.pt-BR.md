@@ -19,7 +19,7 @@ qualquer pessoa pode sugerir um material ou uma mudança por uma issue.
 
 |                  |                                                                                                    |
 | ---------------- | -------------------------------------------------------------------------------------------------- |
-| Materiais        | 2.828: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas    |
+| Materiais        | 2.830: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas    |
 | Disciplinas      | 137                                                                                                |
 | Trilhas          | 46, como [Programação do zero](https://gradelivre.dev/trails/programming-from-scratch/)            |
 | Cards de revisão | 442, em 17 baralhos, exportáveis para o Anki                                                       |

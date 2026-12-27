@@ -1,0 +1,16 @@
+id: eduquea-voip-e-sip-basico
+name: VoIP e SIP Básico (EduqueA)
+type: curso
+institution: EduqueA
+area: Computação
+topic: VoIP
+subject: VoIP
+level: básico
+language: português
+cost: gratuito
+free_certificate: true
+url: https://eduquea.com/course/view.php?id=2
+note: 'Curso de 4 horas em 8 aulas sobre VoIP, SIP e os elementos da rede, com certificado.'
+verified: true
+curation_note: A página diz gratuito e certificado, mas mostra um ícone de PayPal e não informa o que libera o certificado; inscrição não testada. Conferida em 2026-12-27.
+added: '2026-12-27'

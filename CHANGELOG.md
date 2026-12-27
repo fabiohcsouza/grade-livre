@@ -7,6 +7,7 @@ without notes. What is left is in [TODO.md](TODO.md).
 ## Unreleased
 
 - "Sobre" links the repository, the docs, the issue forms and the maintainer's other projects.
+- Two free SIP courses from EduqueA, with certificate: "VoIP e SIP Básico" and "SIP na prática".
 
 ## 0.35.4 (2026-12-26)
 

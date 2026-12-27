@@ -1,0 +1,16 @@
+id: eduquea-sip-na-pratica
+name: SIP na prática (EduqueA)
+type: curso
+institution: EduqueA
+area: Computação
+topic: VoIP
+subject: VoIP
+level: intermediário
+language: português
+cost: gratuito
+free_certificate: true
+url: https://eduquea.com/course/view.php?id=3
+note: 'Continuação do VoIP e SIP Básico: instalar Asterisk com FreePBX, fazer chamadas SIP e ler os logs, com certificado.'
+verified: true
+curation_note: A página diz gratuito e certificado, mas mostra um ícone de PayPal e não informa o que libera o certificado; inscrição não testada. Conferida em 2026-12-27.
+added: '2026-12-27'
