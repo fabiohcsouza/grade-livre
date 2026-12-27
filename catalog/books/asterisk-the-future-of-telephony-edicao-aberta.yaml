@@ -11,10 +11,8 @@ topic: Redes
 subject: VoIP
 level: intermediário
 language: inglês
-url: https://freetechbooks.com/asterisk-the-future-of-telephony-t376.html
-verified: false
+url: https://web.archive.org/web/20240525225517/http://www.asteriskdocs.org/en/2nd_Edition/asterisk-book-html-chunk/index.html
+verified: true
 note: Livro de Asterisk publicado em Creative Commons (BY-NC-ND), base clássica de PBX IP, dialplan e SIP; versões antigas
   do Asterisk.
-curation_note: 'Em 2026-12-12 o freetechbooks.com não respondeu (do Brasil e de fora); desde 2026-09 o Internet Archive o
-  registra redirecionando para /login. A cópia aberta oficial ficava em astbook.asteriskdocs.org, hoje um domínio estacionado;
-  na O''Reilly o livro só está na plataforma paga. Não achamos outra cópia oficial gratuita; trocar o link se aparecer uma.'
+curation_note: 'Cópia do Internet Archive da 2ª edição no asteriskdocs.org, o site oficial (CC BY-NC-ND), que virou domínio estacionado. Conferida em 2026-12-27.'

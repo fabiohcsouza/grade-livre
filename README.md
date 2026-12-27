@@ -19,7 +19,7 @@ and anyone can suggest a resource or a change through an issue.
 
 |              |                                                                                                                       |
 | ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Resources    | 2,830: subjects, courses, repositories, practice platforms, books and profiles that give tips                         |
+| Resources    | 2,829: subjects, courses, repositories, practice platforms, books and profiles that give tips                         |
 | Subjects     | 137                                                                                                                   |
 | Trails       | 46, such as [Programação do zero](https://gradelivre.dev/trails/programming-from-scratch/) (programming from scratch) |
 | Review cards | 442, in 17 decks, exportable to Anki                                                                                  |

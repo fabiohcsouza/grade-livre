@@ -4,6 +4,11 @@ What changed for who uses the site, newest first; the same notes are on each
 [GitHub release](https://github.com/fabiohcsouza/grade-livre/releases). Up to `v0.35.0` there is one tag per commit,
 without notes. What is left is in [TODO.md](TODO.md).
 
+## Unreleased
+
+- The Asterisk and Java books open from Internet Archive copies of their original sites, and CMU's database course
+  links to its YouTube playlist. A telecom booklet with no working copy was removed.
+
 ## 0.35.5 (2026-12-27)
 
 - "Sobre" links the repository, the docs, the issue forms and the maintainer's other projects.
