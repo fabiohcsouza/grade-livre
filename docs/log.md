@@ -9,6 +9,8 @@ One entry per work session, newest first. Decisions are in [decisions.md](decisi
   edX search. The 2025 course for Harvard Law students stayed out: it was an in-person class with deadlines.
 - Did: edX entered the catalog as a platform, not course by course. Why: its free access usually ends after 7 days and
   it has no filter for free courses.
+- Did: links and the image point to the GitHub account `fabiohcsouza`, and `.mailmap` joins the old author name. Why: the
+  account was renamed; GitHub redirects the old repository links, but the old image address no longer downloads.
 - Did: Astro 7.5.2, from Dependabot.
 - Did: `TODO.md` opens with the order of the work, and lost two outdated counts. Why: it listed what was left, not what
   comes first.
