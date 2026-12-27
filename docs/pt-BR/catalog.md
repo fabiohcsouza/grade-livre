@@ -13,6 +13,11 @@ Regras para o que entra, como cada material é descrito e como as duplicatas apa
 
 Plataformas com parte paga entram com `cost: gratuito com parte paga`, e a nota diz o que é pago.
 
+Sites e repositórios que distribuem cópias de livros pagos (WeLib, Libgen, Z-Library, Anna's Archive, BibliotecaDev)
+ficam de fora, mesmo quando indicados. O edX entra como plataforma, não curso por curso: o acesso gratuito costuma
+acabar depois de 7 dias, e lá não há filtro de cursos gratuitos. O CS50 para alunos de Direito de Harvard (2025) fica
+de fora: foi uma turma presencial, com prazos.
+
 ## Grupos
 
 | Pasta                 | O que tem                                                                        |
@@ -51,6 +56,38 @@ Os campos aceitos estão em `schema/resource.schema.json`. As chaves são em ing
 | `via`                          | ids dos perfis que sugeriram o material; o perfil lista as próprias dicas                                                                                                                               |
 | `skip`                         | ids de vídeos do YouTube da playlist que a lista de aulas esconde: introduções, trailers, duplicados, vídeos fora do tema                                                                               |
 
+Um arquivo de verdade, `catalog/independent-courses/curso-em-video-python-mundo-1.yaml`, e
+[a página dele no site](https://gradelivre.dev/resources/curso-em-video-python-mundo-1/):
+
+```yaml
+id: curso-em-video-python-mundo-1
+name: 'Curso de Python 3 – Mundo 1: Fundamentos'
+type: curso/playlist
+institution: Curso em Vídeo
+professors:
+- Gustavo Guanabara
+area: Computação
+topic: Python
+level: básico
+url: https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6
+youtube_playlist: PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6
+verified: true
+note: Primeiro dos três mundos do curso de Python, em 48 aulas. Exercícios na playlist Exercícios de Python 3.
+featured: true
+skip:
+- U_A2kwUfmlw
+```
+
+Depois de criar ou mudar um arquivo, confira o catálogo. Campo errado, id repetido ou link repetido falha aqui:
+
+```console
+$ uv run task validate
+OK: 2828 resources, 46 trails, 17 decks, 442 cards
+2 pending steps, with no resource in the catalog yet:
+  Cibersegurança (UBL): Python para pentesters
+  DevOps (UBL): CI/CD
+```
+
 ## Perfis em redes sociais
 
 Perfis que dão dicas de estudo (Instagram, YouTube, TikTok) entram em `social/`, com `type: perfil no Instagram` e o
@@ -87,7 +124,7 @@ entra com `pending:` no lugar de `resource:`, o tema e um comentário sobre o qu
 O site mostra a etapa como pendente na grade, na faixa e na lista, com um botão que abre o formulário de sugestão já
 preenchido. Quando aparece um material, ele entra no catálogo e a etapa troca `pending:` por `resource:`.
 
-Cada trilha cita em `sources` de onde vem a sequência de temas: currículos abertos (OSSU, MIT; Universidade Livre,
+O Exercism (MIT) também é fonte. Cada trilha cita em `sources` de onde vem a sequência de temas: currículos abertos (OSSU, MIT; Universidade Livre,
 MIT; coding-interview-university, CC BY-SA 4.0), a lista free-programming-books (CC BY 4.0) e a documentação oficial
 da linguagem. O roadmap.sh não é usado: a licença dele não permite reaproveitar o conteúdo fora do uso pessoal. Listas
 sem licença (cs-video-courses, awesome-courses) e o currículo do freeCodeCamp (todos os direitos reservados) também

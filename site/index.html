@@ -2613,7 +2613,8 @@ function viewAbout() {
     <h1>Sobre</h1>
     <p class="lead">Há muito curso universitário gratuito no YouTube, mas espalhado. O Grade Livre é uma curadoria desses cursos: junta por disciplina, em trilhas, com cards de revisão. Livros abertos, repositórios e plataformas entram como complemento.</p>
     <p>${LOCAL ? "O progresso fica salvo no seu navegador." : "A conta serve só para salvar o progresso."} Nada é baixado nem copiado: cada item leva à página original, e os vídeos tocam no player do YouTube.</p>
-    <p>Catálogo, trilhas e cards são arquivos num repositório público no GitHub. Cada mudança tem autor e histórico.</p>
+    <p>Catálogo, trilhas e cards são arquivos num ${ext(REPO, "repositório público no GitHub")}. Cada mudança tem autor e histórico. O código está sob a licença MIT, e os dados do catálogo, sob a CC BY 4.0. A ${ext(REPO + "/tree/main/docs/pt-BR", "documentação")} explica como tudo é feito.</p>
+    <p>Quem mantém é Fabio Souza. Os outros projetos estão em ${ext("https://fabiohcsouza.dev/", "fabiohcsouza.dev")} e no ${ext("https://github.com/fabiohcsouza", "GitHub")}.</p>
     ${donateOn().length ? `<p>O site é gratuito. Quem quiser pode <a href="#donate">apoiar o projeto</a>.</p>` : ""}
     <h2>Curadoria</h2>
     <p>Qualquer pessoa indica um material ou pede um ajuste por uma issue pública. O material entra depois que alguém confere o link, a qualidade e os dados:</p>
@@ -2623,8 +2624,7 @@ function viewAbout() {
     <ul>
       <li>${LOCAL ? `Trilhas, status, anotações e revisões ficam salvos neste navegador. Para levar a outro aparelho, baixe o progresso em <a href="#account">Seus dados</a>.` : "Para salvar trilhas, status, anotações e revisões, entre com Google ou GitHub. Sem conta, nada fica salvo."}</li>
       ${AI_ON ? "<li>O assistente de IA responde sobre o catálogo, as trilhas e cada aula. Ele não assiste aos vídeos e pode errar.</li>" : ""}
-      <li>Os vídeos abrem no YouTube. No site publicado, tocam na página da disciplina.</li>
-      <li>Indicar gera o texto da issue para copiar. Com o repositório no ar, abre direto no GitHub.</li>
+      <li><a href="#suggest">Indicar</a> gera um texto para copiar e colar numa ${ext(REPO + "/issues/new/choose", "issue no GitHub")}.</li>
       <li>“A revisar” são playlists achadas nos canais pela API do YouTube que a curadoria ainda não viu.</li>
     </ul>
   </section>`;

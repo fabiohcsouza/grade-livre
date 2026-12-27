@@ -42,8 +42,9 @@ uv run --env-file .env python scripts/check_captions.py
 ```
 
 A cota é de 10.000 unidades por dia. Listar um canal ou playlist custa 1; uma busca custa 100; legendas custam 50 por
-vídeo, então `check_captions.py` pula o que foi conferido nos últimos 30 dias. Quando a cota acaba, os scripts param
-e guardam o que já fizeram.
+vídeo, então `check_captions.py` pula o que foi conferido nos últimos 30 dias. Quando a cota acaba, os scripts param e
+guardam o que já fizeram. O projeto fica na cota gratuita; um aumento, se um dia for preciso, é um pedido de auditoria
+gratuito.
 
 O que a API devolve fica em `build/youtube/`, fora do git: os termos da API não permitem guardar títulos e contagens
 por mais de 30 dias. O catálogo guarda só o que a curadoria escreveu. `map_youtube.py` escreve um arquivo por canal,
@@ -66,8 +67,8 @@ uv run --env-file .env python scripts/map_videos.py --refresh curso-em-video-pyt
 ```
 
 Cada chamada custa 1 unidade: `playlistItems` lista 50 vídeos por chamada e `videos.list` dá 50 durações por chamada,
-então cerca de 1 unidade a cada 50 vídeos para a lista e mais 1 a cada 50 para as durações. Os ~18.300 vídeos de 509 das 511
-playlists custam cerca de 900 a 1.000 unidades; os ~10.400 das trilhas, cerca de 550. Entradas buscadas nos últimos 7
+então cerca de 1 unidade a cada 50 vídeos para a lista e mais 1 a cada 50 para as durações. Em 2026-12-26 o catálogo
+inteiro, 2.111 playlists, custou 5.036 unidades, metade da cota do dia. Entradas buscadas nos últimos 7
 dias são mantidas, a não ser com `--refresh`, e entradas com mais de 30 dias são descartadas. Quando a cota acaba, o
 script salva o que tem e sai com 0; a próxima execução continua dali. Ele mostra as unidades gastas.
 
@@ -124,8 +125,8 @@ docker run --rm --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8013:8000 g
 ## Versões e releases
 
 Cada release é o próximo patch (`0.35.1` → `0.35.2`), seja qual for o tamanho. O pull request dela sobe a `version` do
-`pyproject.toml` e roda `uv lock`. Depois do merge, a release cria a tag, com notas sobre o que mudou para quem usa o
-site:
+`pyproject.toml`, roda `uv lock` e dá nome à versão no `CHANGELOG.md`. Depois do merge, a release cria a tag, com as
+mesmas notas:
 
 ```bash
 gh release create v0.35.1 --target main --title v0.35.1 --notes "O que mudou"
@@ -136,3 +137,10 @@ A tag inicia o workflow `image`, que publica a imagem como `0.35.1` e `latest`; 
 workflow `refresh` publica de novo a última release, com as aulas novas.
 
 Até a `v0.35.0` há uma tag por commit, sem notas.
+
+## Mantido de propósito
+
+Isto difere do layout habitual dos projetos do mantenedor e fica como está: `main` como branch padrão; `compose.yml`
+e o `.dockerignore` em `docker/`; imagens da documentação em `docs/screenshots/`; configurações lidas de `os.environ`;
+httpx; as regras atuais do ruff; SQLite, Astro e o CSS próprio do site; Actions fixadas pelo hash do commit; pendências
+no `TODO.md`; `site/index.html` em um arquivo só até as telas passarem para o Astro.

@@ -42,8 +42,8 @@ uv run --env-file .env python scripts/check_captions.py
 ```
 
 The quota is 10,000 units per day. Listing a channel or playlist costs 1; a search costs 100; captions cost 50 per
-video, so `check_captions.py` skips what was checked in the last 30 days. When the quota runs out, the scripts stop
-and keep what they already did.
+video, so `check_captions.py` skips what was checked in the last 30 days. When the quota runs out, the scripts stop and
+keep what they already did. The project stays on the free quota; an increase, if ever needed, is a free audit request.
 
 What the API returns stays in `build/youtube/`, outside git: the API terms do not allow storing titles and counts
 for more than 30 days. The catalog keeps only what curation wrote. `map_youtube.py` writes one file per channel,
@@ -66,8 +66,8 @@ uv run --env-file .env python scripts/map_videos.py --refresh curso-em-video-pyt
 ```
 
 Each call costs 1 unit: `playlistItems` lists 50 videos per call and `videos.list` gives 50 durations per call, so
-about 1 unit per 50 videos for the list plus 1 per 50 for the durations. The ~18,300 videos in 509 of the 511
-playlists cost about 900 to 1,000 units; the ~10,400 of the trails, about 550. Entries fetched in the last 7 days are
+about 1 unit per 50 videos for the list plus 1 per 50 for the durations. On 2026-12-26 the whole catalog, 2,111
+playlists, cost 5,036 units, half of a day's quota. Entries fetched in the last 7 days are
 kept unless `--refresh`, and entries older than 30 days are dropped. When the quota runs out the script saves what it has and
 exits 0; the next run continues from there. It prints the units it spent.
 
@@ -123,8 +123,8 @@ docker run --rm --read-only --tmpfs /tmp --cap-drop ALL -p 127.0.0.1:8013:8000 g
 ## Versions and releases
 
 Each release is the next patch (`0.35.1` → `0.35.2`), whatever its size. Its pull request bumps `version` in
-`pyproject.toml` and runs `uv lock`. After the merge, the release creates the tag, with notes on what changed for who
-uses the site:
+`pyproject.toml`, runs `uv lock` and names the version in `CHANGELOG.md`. After the merge, the release creates the tag,
+with the same notes:
 
 ```bash
 gh release create v0.35.1 --target main --title v0.35.1 --notes "What changed"
@@ -135,3 +135,10 @@ version in `pyproject.toml` or its commit is not on `main`. A merge alone publis
 the `refresh` workflow publishes the last release again, with new lessons.
 
 Up to `v0.35.0` there is one tag per commit, without notes.
+
+## Kept on purpose
+
+These differ from the maintainer's usual project layout and stay as they are: `main` as the default branch;
+`compose.yml` and the `.dockerignore` in `docker/`; images of the docs in `docs/screenshots/`; settings read from
+`os.environ`; httpx; the current ruff rules; SQLite, Astro and the site's own CSS; Actions pinned by commit hash;
+pending work in `TODO.md`; `site/index.html` as one file until its views move to Astro.

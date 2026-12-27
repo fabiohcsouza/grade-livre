@@ -4,6 +4,8 @@
 
 A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutros discretos e uma cor por significado.
 
+O nome, Grade Livre, diz o que o site é: a grade do curso, aberta e gratuita.
+
 ## Princípios
 
 - O estilo segue o shadcn/ui: superfícies neutras zinc, bordas de 1px, raio de 8–10px, botões primários quase pretos,
@@ -13,6 +15,12 @@ A referência é a grade curricular, desenhada com o visual do shadcn/ui: neutro
   fluxograma de curso. Sólido é obrigatória, tracejado é eletiva, verde é concluída, âmbar é pendente.
 - Cards para coisas que abrem (trilhas, destaques, seções do catálogo); listas longas de resultados são linhas.
 - A página inicial: busca com filtros, o catálogo em seis linhas, carrossel de destaques, trilhas, disciplinas.
+  "Mais curtidos" e "Mais acessados" (pessoas diferentes que abriram o link) são listas simples que só aparecem quando
+  têm dados. Abas de destaques foram testadas e tiradas.
+
+![A página de uma trilha, com a grade: uma coluna por módulo, caixas tracejadas para etapas eletivas](../screenshots/trail-dark.png)
+
+![O mapa: as disciplinas de cada área na ordem de estudo](../screenshots/map-dark.png)
 
 ## Cor
 
@@ -109,3 +117,7 @@ Curto, direto, sem slogans. Cada frase afirma um fato. Títulos com uma ou duas 
 "com curadoria". Nada de rótulo em negrito no meio da frase, nada de caixa alta
 em rótulos, nada de "Do X ao Y" em série. Um botão diz o que acontece ("Salvar trilha", "Abrir plataforma"). Um erro
 diz o que aconteceu e o que fazer.
+
+"Disciplinas", não "Matérias", com nomes curtos e diretos ("Python", "Redes", "Algoritmos"). O menu: Trilhas,
+Disciplinas, Explorar, Mapa, Mais (Livros, Repositórios, Plataformas, Perfis, Minhas trilhas, Revisar cards) e Indicar.
+Abas e fileiras de chips de filtro foram testadas e trocadas por "Filtros".

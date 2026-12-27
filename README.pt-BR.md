@@ -2,21 +2,27 @@
 
 [English](README.md) · Português
 
+[![lint](https://github.com/fabiohcsouza/grade-livre/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/fabiohcsouza/grade-livre/actions/workflows/lint.yml)
+[![test](https://github.com/fabiohcsouza/grade-livre/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/fabiohcsouza/grade-livre/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/fabiohcsouza/grade-livre)](https://github.com/fabiohcsouza/grade-livre/releases)
+[![image](https://img.shields.io/badge/image-ghcr.io-2496ed)](https://github.com/fabiohcsouza/grade-livre/pkgs/container/grade-livre)
+[![license](https://img.shields.io/github/license/fabiohcsouza/grade-livre)](LICENSE)
+
 Site: <https://gradelivre.dev/>
 
 Curadoria de cursos livres do YouTube, de universidades e professores, em trilhas de estudo.
 
 Cursos completos que USP, Unicamp, Univesp, UFMG, MIT, Stanford e outras publicaram no YouTube, separados por disciplina
-e em trilhas, com cards de repetição espaçada; livros abertos, repositórios e plataformas entram como complemento. O site só indexa: cada item leva à página original e nada é baixado. O catálogo inteiro
-é texto neste repositório, e qualquer pessoa pode sugerir um material ou uma mudança por uma issue.
+e em trilhas, com cards de repetição espaçada. Livros abertos, repositórios e plataformas entram como complemento. O
+site só indexa: cada item leva à página original e nada é baixado. O catálogo inteiro é texto neste repositório, e
+qualquer pessoa pode sugerir um material ou uma mudança por uma issue.
 
-|                     |                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------- |
-| Materiais           | Mais de 1.000: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas |
-| Disciplinas         | 92, cada uma com várias fontes                                                                          |
-| Trilhas             | Mais de 40, de "Programação do zero" a Ruby, algumas com etapas ainda sem material                      |
-| Cards de revisão    | 107, em 12 baralhos, exportáveis para o Anki                                                            |
-| Playlists a revisar | encontradas nos canais pela API do YouTube, à espera de curadoria                                       |
+|                  |                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| Materiais        | 2.830: disciplinas, cursos, repositórios, plataformas de prática, livros e perfis que dão dicas    |
+| Disciplinas      | 137                                                                                                |
+| Trilhas          | 46, como [Programação do zero](https://gradelivre.dev/trails/programming-from-scratch/)            |
+| Cards de revisão | 442, em 17 baralhos, exportáveis para o Anki                                                       |
 
 `uv run task validate` mostra os números atuais.
 
@@ -24,7 +30,7 @@ e em trilhas, com cards de repetição espaçada; livros abertos, repositórios 
 
 <p>
   <img src="docs/screenshots/trail-dark.png" alt="Uma trilha, com a grade de módulos" width="49%">
-  <img src="docs/screenshots/resource-light.png" alt="A página de uma disciplina" width="49%">
+  <img src="docs/screenshots/resource-light.png" alt="A página de um material" width="49%">
 </p>
 <p>
   <img src="docs/screenshots/map-dark.png" alt="O mapa de disciplinas" width="49%">
@@ -48,9 +54,16 @@ Ou só com Docker: `docker compose -f docker/compose.dev.yml up --build`.
 
 O catálogo é YAML validado por JSON Schema. Um script gera os dados do site, e um app FastAPI mínimo serve a página
 com uma CSP estrita. O progresso fica no navegador, ou numa conta quando o login está ligado (Google ou GitHub,
-SQLite). A CI publica a imagem de produção no GHCR. O Astro já gera uma página estática e indexável por disciplina,
-trilha e material, ao lado da página única (`uv run task web`); a próxima versão leva o resto da interface para o
-Astro e coloca login e progresso numa API FastAPI.
+SQLite). O Astro gera uma página estática e indexável por disciplina, trilha e material, ao lado da página única
+(`uv run task web`); a próxima versão leva o resto da interface para ele. A tag de uma release publica a imagem de
+produção no GHCR.
+
+```text
+YAML (catalog/, trails/, decks/) ──► validação ──► data.json ─┬─► página única (busca, mapa, trilhas, revisão)
+                                                              └─► Astro: uma página por trilha, disciplina e material
+                                                                       │
+                                              visitante ──► FastAPI ◄──┘
+```
 
 ## Documentação
 
@@ -61,12 +74,11 @@ Astro e coloca login e progresso numa API FastAPI.
 | [Desenvolvimento](docs/pt-BR/development.md) | tarefas, scripts do YouTube, como mudar a interface                       |
 | [Design](docs/pt-BR/design.md)               | cores, tipografia, a grade, regras de texto                               |
 | [Segurança](docs/pt-BR/security.md)          | o que está implementado; regras em [SECURITY.pt-BR.md](SECURITY.pt-BR.md) |
-| [Decisões](docs/pt-BR/decisions.md)          | stack, nomes, fontes, regras                                              |
 | [TODO](TODO.md)                              | o que ficou para depois                                                   |
 
 ## Contribuir
 
-Sugira um material, ajuste uma trilha ou proponha cards pelos formulários de issue. Para mudar o catálogo
+Sugira um material, ajuste uma trilha ou proponha cards pelos [formulários de issue](https://github.com/fabiohcsouza/grade-livre/issues/new/choose). Para mudar o catálogo
 diretamente, veja [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md).
 
 ## Licença
